@@ -9,7 +9,7 @@
   <div class="acoes">{% if request.user.e_admin %}<a class="btn btn-primario" href="{% url 'financiamento:projeto_novo' %}">{% icone 'mais' %}Novo projeto</a>{% endif %}</div>
 </div>
 <div class="kpis mb">
-  <div class="kpi"><div class="kpi-rotulo">Projetos</div><div class="kpi-valor">{{ total }}</div></div>
+  <div class="kpi"><div class="kpi-rotulo">Projetos {% if resumo.filtrado %}no filtro{% endif %}</div><div class="kpi-valor">{{ total }}</div><div class="kpi-nota">{% if resumo.filtrado %}totais ao lado só destes projetos{% else %}todos os projetos visíveis{% endif %}</div></div>
   <div class="kpi"><div class="kpi-rotulo">Valor solicitado</div><div class="kpi-valor">{{ resumo.solicitado|brl_curto }}</div></div>
   <div class="kpi destaque"><div class="kpi-rotulo">Captado</div><div class="kpi-valor">{{ resumo.captado|brl_curto }}</div></div>
 </div>

@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% load restaura %}
+{% block titulo %}Próximos passos{% endblock %}{% block titulo_topo %}Próximos passos{% endblock %}
+{% block conteudo %}
+<div class="cab-pagina"><div><div class="sobre">Acompanhamento</div><h1>Próximos passos</h1><p class="sub">Tudo o que foi combinado nas simulações, em um só lugar.</p></div></div>
+<div class="painel">
+  {% if passos %}
+  <div class="tabela-wrap"><table class="tabela">
+    <thead><tr><th>Passo</th><th>Simulação</th><th>Quem</th><th>Até</th><th>Situação</th><th></th></tr></thead>
+    <tbody>{% for p in passos %}
+      <tr><td class="principal-cel">{{ p.descricao }}</td><td><a href="{% url 'simulador:resumo' p.simulacao.pk %}">{{ p.simulacao }}</a> {% demo p.simulacao %}</td><td>{{ p.responsavel|default:"—" }}</td><td class="num">{{ p.prazo|date:"d/m/Y"|default:"—" }}</td>
+      <td>{% if p.concluido %}{% selo 'APROVADO' 'Concluído' %}{% else %}{% selo 'PENDENTE' 'A fazer' %}{% endif %}</td>
+      <td><a class="btn btn-p" href="{% url 'simulador:passo_editar' p.simulacao.pk p.pk %}">{% icone 'editar' %}</a></td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+  {% else %}{% vazio "Nenhum próximo passo" "Os passos aparecem quando uma simulação chega ao resumo." "check" %}{% endif %}
+</div>
+{% endblock %}

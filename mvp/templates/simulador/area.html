@@ -1,0 +1,35 @@
+{% extends "base.html" %}{% load restaura %}
+{% block titulo %}Minha área{% endblock %}{% block titulo_topo %}{% if sim %}{{ sim.nome_area }} · {% endif %}Minha área{% endblock %}
+{% block conteudo %}
+{% include "simulador/_etapas.html" %}
+<div class="cab-pagina">
+  <div><div class="sobre">Etapa 1 de 5</div><h1>Minha área</h1>
+  <p class="sub">Só o essencial para montar um plano preliminar. Quando não souber, marque “Não sei”: o sistema avisa o que precisa ser confirmado, em vez de supor.</p></div>
+  {% if sim %}{% demo sim %}{% endif %}
+</div>
+<div class="grade g-2-1">
+  <div class="painel"><div class="painel-corpo">
+    <form method="post" novalidate>{% csrf_token %}
+      {% include "core/_form_campos.html" %}
+      <div class="form-acoes">
+        <a class="btn" href="{% url 'simulador:lista' %}">Cancelar</a>
+        <button class="btn btn-primario" type="submit">Salvar e ir para o plano {% icone 'seta' %}</button>
+      </div>
+    </form>
+  </div></div>
+  <div>
+    {% if pontos %}
+    <div class="painel"><div class="painel-cab"><h2>O que precisa ser confirmado</h2></div><div class="painel-corpo">
+      <ul class="lista-simples pequeno">{% for p in pontos %}<li>{{ p }}</li>{% endfor %}</ul>
+    </div></div>
+    {% endif %}
+    <div class="painel"><div class="painel-cab"><h2>O que este passo não faz</h2></div><div class="painel-corpo pequeno">
+      <ul class="lista-simples">
+        <li>Não pede CPF, documentos nem desenho da área.</li>
+        <li>Não deduz o bioma pelo estado: Mato Grosso tem Amazônia, Cerrado e Pantanal.</li>
+        <li>Não é diagnóstico técnico nem autorização para uso produtivo da área.</li>
+      </ul>
+    </div></div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,103 @@
+{% extends "base.html" %}{% load restaura %}
+{% block titulo %}Resumo · {{ sim.nome_area }}{% endblock %}{% block titulo_topo %}{{ sim.nome_area }} · Resumo{% endblock %}
+{% block conteudo %}
+{% include "simulador/_etapas.html" %}
+{% with i=r.indicadores %}
+<div class="cab-pagina">
+  <div><div class="sobre">Etapa 5 de 5 · simulação preliminar de {{ hoje|date:"d/m/Y" }}</div><h1>Resumo e próximos passos</h1>
+  <p class="sub">{{ sim.nome_area }} · {{ sim.municipio }}/{{ sim.uf }}</p></div>
+  <div class="acoes nao-imprimir">{% demo sim %}
+    <button class="btn" type="button" onclick="window.print()">{% icone 'relatorio' %}Imprimir</button>
+    <a class="btn btn-primario" href="{% url 'simulador:resumo_pdf' sim.pk %}" target="_blank">{% icone 'baixar' %}PDF</a>
+  </div>
+</div>
+
+{% if sim.demonstrativo %}<div class="aviso aviso-atencao mb">{% icone 'info' %}<p><strong>DEMONSTRAÇÃO.</strong> Produtor, área e valores fictícios, para mostrar o funcionamento. Não são dados de campo validados.</p></div>{% endif %}
+
+<div class="painel">
+  <div class="painel-corpo resposta">
+    <p>Para recuperar <strong>{{ sim.area_recuperar_ha|num:1 }} ha</strong> com <strong>{{ alt.nome }}</strong>, o investimento inicial estimado é de <strong>{{ i.investimento_inicial|brl }}</strong>, com cerca de <strong>{{ i.manutencao_media_ano|brl }}</strong> por ano de manutenção em dinheiro{% if r.totais.nao_monetario %}, além do trabalho da família (equivalente a {{ r.totais.nao_monetario|brl }} no período){% endif %}.</p>
+    <p>A venda de produtos pode render <strong>{{ r.totais.receita|brl }}</strong> brutos em {{ sim.horizonte_anos }} anos.
+      {% if i.ano_retorno is not None %}No cenário {{ r.cenario_rotulo }}, a produção paga o investimento no <strong>ano {{ i.ano_retorno }}</strong>{% if conservador.indicadores.ano_retorno is not None %} (no conservador, no ano {{ conservador.indicadores.ano_retorno }}){% else %}, mas <strong class="negativo">no cenário conservador não paga dentro do horizonte</strong>{% endif %}.
+      {% else %}<strong class="negativo">Com esses números, a produção não paga o investimento em {{ sim.horizonte_anos }} anos.</strong> A proposta precisa ser ajustada ou depende de apoio não reembolsável.{% endif %}</p>
+    <p style="margin:0">Com o que já está confirmado, {% if i.precisa_buscar %}<strong class="negativo">faltam {{ i.precisa_buscar|brl }}</strong>, e o momento mais apertado é o <strong>ano {{ i.ano_maior_falta }}</strong>.{% else %}<strong class="positivo">o caixa não fica negativo</strong> no horizonte.{% endif %}</p>
+  </div>
+</div>
+
+<div class="grade g-2">
+  <div class="painel">
+    <div class="painel-cab"><h2>Área e plano</h2><a class="btn btn-p nao-imprimir" href="{% url 'simulador:plano' sim.pk %}">{% icone 'editar' %}Editar</a></div>
+    <div class="painel-corpo">
+      <dl class="dados">
+        <div><dt>Área a recuperar</dt><dd>{{ sim.area_recuperar_ha|num:1 }} de {{ sim.area_total_ha|num:1 }} ha</dd></div>
+        <div><dt>Condição</dt><dd>{{ sim.get_condicao_area_display }}</dd></div>
+        <div><dt>Bioma</dt><dd>{{ sim.get_bioma_display }}</dd></div>
+        <div><dt>Alternativa escolhida</dt><dd>{{ alt.nome }}</dd></div>
+      </dl>
+      <h3 style="margin:14px 0 6px">Espécies candidatas</h3>
+      <p class="pequeno" style="margin:0">{% for e in especies %}{{ e.especie.nome_popular }} ({{ e.mudas_por_ha }}/ha){% if not forloop.last %} · {% endif %}{% empty %}nenhuma{% endfor %}</p>
+      <h3 style="margin:14px 0 6px">Etapas e cronograma</h3>
+      <ul class="lista-simples pequeno">{% for e in alt.etapas_lista %}<li>{{ e }}</li>{% endfor %}</ul>
+    </div>
+  </div>
+  <div class="painel">
+    <div class="painel-cab"><h2>Custos, receitas e recursos</h2><a class="btn btn-p nao-imprimir" href="{% url 'simulador:custos' sim.pk %}">{% icone 'editar' %}Editar</a></div>
+    <div class="tabela-wrap"><table class="tabela compacta"><tbody>
+      <tr class="grupo-linha"><td colspan="2">Recuperação · {{ sim.horizonte_anos }} anos · cenário {{ r.cenario_rotulo }}</td></tr>
+      <tr><td>Investimento inicial</td><td class="direita num">{{ i.investimento_inicial|brl }}</td></tr>
+      <tr><td>Custos em dinheiro no horizonte</td><td class="direita num">{{ r.totais.custos|brl }}</td></tr>
+      <tr><td>Receita bruta de produtos</td><td class="direita num">{{ r.totais.receita|brl }}</td></tr>
+      <tr><td>Resultado operacional acumulado</td><td class="direita num {% if i.acum_operacional_final < 0 %}negativo{% else %}positivo{% endif %}">{{ i.acum_operacional_final|brl }}</td></tr>
+      <tr><td>Trabalho familiar e bens (fora do caixa)</td><td class="direita num mudo">{{ r.totais.nao_monetario|brl }}</td></tr>
+      <tr class="grupo-linha"><td colspan="2">Como financiar</td></tr>
+      <tr><td>Recursos próprios confirmados</td><td class="direita num">{{ r.totais.proprio|brl }}</td></tr>
+      <tr><td>Apoio não reembolsável confirmado</td><td class="direita num">{{ r.totais.apoio|brl }}</td></tr>
+      <tr><td>Empréstimo confirmado</td><td class="direita num">{{ r.totais.emprestimo|brl }}</td></tr>
+      <tr><td>Juros e principal pagos no horizonte</td><td class="direita num">{{ r.totais.juros|add:r.totais.principal|brl }}</td></tr>
+      <tr class="destaque"><td>Ainda precisa buscar</td><td class="direita num {% if i.precisa_buscar %}negativo{% endif %}">{{ i.precisa_buscar|brl }}</td></tr>
+    </tbody></table></div>
+  </div>
+</div>
+
+<div class="grade g-2">
+  <div class="painel">
+    <div class="painel-cab"><h2>Próximos passos</h2><a class="btn btn-p nao-imprimir" href="{% url 'simulador:passo_novo' sim.pk %}">{% icone 'mais' %}Adicionar</a></div>
+    <div class="painel-corpo">
+      <ol class="passos-finais">{% for p in sim.passos.all %}
+        <li class="{% if p.concluido %}feito{% endif %}"><span class="texto">{{ p.descricao }}</span>
+          <div class="mudo pequeno">{% if p.responsavel %}{{ p.responsavel }}{% endif %}{% if p.prazo %} · até {{ p.prazo|date:"d/m/Y" }}{% endif %} <a class="nao-imprimir" href="{% url 'simulador:passo_editar' sim.pk p.pk %}">editar</a></div></li>
+      {% endfor %}</ol>
+    </div>
+  </div>
+  <div class="painel">
+    <div class="painel-cab"><h2>Principais incertezas</h2></div>
+    <div class="painel-corpo">
+      <ul class="lista-simples pequeno">
+        {% for t in incertezas %}<li>{{ t }}</li>{% endfor %}
+        {% if demonstrativos %}<li>{{ demonstrativos }} premissa{{ demonstrativos|pluralize }} de custo ou receita ainda {{ demonstrativos|pluralize:"é,são" }} demonstrativa{{ demonstrativos|pluralize }}: substituir por orçamento e preço locais.</li>{% endif %}
+        <li>Preços e produtividade de produtos nativos variam muito entre regiões e anos.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="painel">
+  <div class="painel-cab"><h2>Premissas e limites desta simulação</h2></div>
+  <div class="painel-corpo pequeno">
+    <ul class="lista-simples">
+      <li>Ano 0 = implantação; valores nominais em reais, sem correção nem desconto; horizonte de {{ sim.horizonte_anos }} anos.</li>
+      <li>Cenário conservador: custos +{{ sim.conservador_custos_pct|num:0 }}%, quantidade vendida −{{ sim.conservador_receitas_pct|num:0 }}%, produção {{ sim.conservador_atraso_anos }} ano(s) mais tarde.</li>
+      <li>Retorno calculado só com a venda de produtos; doações e empréstimos não contam como lucro.</li>
+      <li>Só recursos confirmados entram no caixa; a renda da atividade atual da família entra apenas como capacidade de aporte, quando informada.</li>
+      <li><strong>Carbono:</strong> nenhuma receita de carbono foi considerada. Créditos seriam uma possibilidade futura, condicionada a elegibilidade, metodologia aplicável, validação, verificação, emissão e venda, sem garantia de comprador nem de valor.</li>
+      <li>Não é diagnóstico técnico, não aprova financiamento e não regulariza a área.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="nav-etapas">
+  <a class="btn" href="{% url 'simulador:financiar' sim.pk %}">← Como financiar</a>
+  <a class="btn" href="{% url 'simulador:lista' %}">Voltar às simulações</a>
+</div>
+{% endwith %}
+{% endblock %}

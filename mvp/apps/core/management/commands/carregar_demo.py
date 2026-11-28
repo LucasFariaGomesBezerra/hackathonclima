@@ -85,6 +85,7 @@ class Command(BaseCommand):
             self._financiamento()
             self._mercado()
             self._notificacoes()
+            self._simulador()
         self.stdout.write(self.style.SUCCESS("Base de demonstração carregada."))
         self.stdout.write("Usuários (senha para todos: %s): admin, investidor, investidor2, agricultor, agricultor2, tecnico, tecnico2" % SENHA)
 
@@ -603,3 +604,76 @@ class Command(BaseCommand):
         Notificacao.objects.create(usuario=investidor, titulo="Nova oportunidade publicada", texto="Recuperação de Capões e Matas Ciliares do Pantanal",
                                    link=f"/financiamento/{self.pr_c.pk}/")
         Notificacao.objects.create(usuario=self.tec2, titulo="Vistoria pendente", texto="Lote 14 · Gleba Serra Azul", link=f"/monitoramento/alertas/{self.alerta_serra.pk}/")
+
+    # ------------------------------------------------------------------ simulador (MVP enxuto)
+    def _simulador(self):
+        from apps.simulador import catalogo
+        from apps.simulador.models import FonteRecurso, OportunidadeApoio, ProximoPasso, Simulacao
+
+        # Caminhos de financiamento: só o Floresta+ tem informação verificada (PDFs oficiais no repositório).
+        OportunidadeApoio.objects.create(
+            categoria="PSA", ordem=1, verificada=True,
+            nome="Floresta+ Amazônia · PSA para agricultores familiares (Chamada Pública 02/2024)",
+            fonte_oficial="Edital e Termo de Adesão, Errata 03 de 25/02/2026 (MMA/PNUD), cópias em docs/05-referencias/floresta-mais-amazonia; site florestamaisamazonia.org.br",
+            data_verificacao=date(2026, 11, 28),
+            situacao="Inscrições desta chamada encerradas em 30/06/2026. Não há nova chamada verificada.",
+            aplica_a="Paga para CONSERVAR vegetação nativa que já existe no imóvel, não para recuperar área degradada. Pode complementar a renda da família.",
+            abrangencia="Agricultores familiares com imóvel de até 4 módulos fiscais na Amazônia Legal, em municípios prioritários do MMA.",
+            requisitos="CAR inscrito; vegetação nativa mínima (50% floresta, 35% cerrado, 20% campos; mínimo 1 ha); sem desmatamento PRODES após 22/07/2008; sem embargo; sem sobreposição com TI, território quilombola ou UC; CAF a partir do 2º ano.",
+            documentos="CAR, CAF (ou DAP), documentos pessoais.",
+            proximo_passo="Conferir no site oficial se abriu nova chamada e se o município é prioritário.",
+        )
+        categorias = [
+            ("NAO_REEMBOLSAVEL", "Fundos, fundações e programas de empresas", "Doações ou patrocínios para recuperação, geralmente por chamada.",
+             "Perguntar à assistência técnica, ao sindicato e à associação quais chamadas estão abertas. Exigir sempre o documento oficial da chamada."),
+            ("EDITAL", "Editais públicos e de organizações", "Recursos para grupos de produtores ou associações, com prazo e regras próprios.",
+             "Acompanhar editais com a associação; muitos exigem inscrição coletiva e CAR."),
+            ("CREDITO", "Cooperativas de crédito e crédito rural", "Empréstimo para implantação e custeio. Precisa ser pago com juros.",
+             "Levar esta simulação ao banco ou cooperativa e pedir a proposta por escrito (taxa, prazo, carência e forma de pagamento). Condições mudam a cada safra e não são preenchidas pela plataforma."),
+            ("ASSISTENCIA", "Associações, sindicatos e assistência técnica (ATER)", "Apoio técnico para validar o plano, montar projetos e acessar crédito e editais.",
+             "Agendar visita técnica para validar espécies, área e custos."),
+        ]
+        for i, (cat, nome, aplica, passo) in enumerate(categorias, start=2):
+            OportunidadeApoio.objects.create(categoria=cat, ordem=i, verificada=False, nome=nome, aplica_a=aplica, proximo_passo=passo,
+                                             documentos="Normalmente: CAR, documento da terra ou de posse, CAF/DAP e documentos pessoais (confirmar caso a caso).")
+
+        # Caso 1 · viável com apoio: SAF no Cerrado
+        s1 = Simulacao.objects.create(
+            nome_area="Sítio Vereda Nova · área de pasto da baixada", municipio="Chapada dos Guimarães", uf="MT", bioma="CERRADO",
+            area_total_ha=Decimal("100"), area_recuperar_ha=Decimal("5"), atividade_atual="Gado de leite (12 vacas)",
+            condicao_area="PASTAGEM", condicao_obs="Braquiária com cupinzeiros e erosão leve", agua="SIM", mao_obra_familiar="SIM",
+            objetivo="RENDA", propriedade=self.p["vereda"], usuario=self.u_agr1, horizonte_anos=12,
+            observacoes="Caso DEMONSTRATIVO: números coerentes, mas não são dados de campo validados.",
+        )
+        saf = catalogo.aplicar_modelo(s1, "SAF_CERRADO")
+        catalogo.aplicar_modelo(s1, "RNA")
+        s1.alternativa_escolhida = saf
+        s1.save()
+        FonteRecurso.objects.create(simulacao=s1, tipo="PROPRIO", situacao="CONFIRMADO", descricao="Poupança da família", valor=Decimal("6000"), ano=0)
+        FonteRecurso.objects.create(simulacao=s1, tipo="PROPRIO", situacao="CONFIRMADO", descricao="Parte da renda do leite", valor=Decimal("2000"),
+                                    ano=1, repetir_ate_ano=3, vem_da_atividade_atual=True)
+        FonteRecurso.objects.create(simulacao=s1, tipo="APOIO", situacao="CONFIRMADO", descricao="Fundação Vereda Viva (fictícia) · termo assinado", valor=Decimal("10000"), ano=0)
+        FonteRecurso.objects.create(
+            simulacao=s1, tipo="EMPRESTIMO", situacao="PRETENDIDO", descricao="Crédito na cooperativa (em conversa)", valor=Decimal("12000"), ano=0,
+            taxa_pct=Decimal("6"), periodicidade="ANUAL", prazo_periodos=6, carencia_periodos=2, sistema="SAC",
+            condicoes_origem="HIPOTÉTICAS, digitadas para a demonstração. Não é proposta de nenhum agente financeiro.",
+        )
+        for i, (texto, quem, prazo) in enumerate([
+            ("Visita técnica para validar espécies, espaçamento e se a área é APP ou Reserva Legal", "Técnica da associação", date(2026, 12, 15)),
+            ("Levar a simulação à cooperativa e pedir proposta escrita de crédito (taxa, prazo e carência)", "José", date(2026, 12, 20)),
+            ("Encomendar mudas de baru e pequi no viveiro para o plantio de janeiro", "José e família", date(2027, 1, 10)),
+        ]):
+            ProximoPasso.objects.create(simulacao=s1, descricao=texto, responsavel=quem, prazo=prazo, ordem=i)
+
+        # Caso 2 · desfavorável: proposta que precisa ser ajustada
+        s2 = Simulacao.objects.create(
+            nome_area="Lote 14 · Gleba Serra Azul", municipio="Alta Floresta", uf="MT", bioma="AMAZONIA",
+            area_total_ha=Decimal("60"), area_recuperar_ha=Decimal("8"), atividade_atual="Gado de corte (pequeno rebanho)",
+            condicao_area="SOLO_EXPOSTO", condicao_obs="Pasto abandonado, solo compactado", agua="NAO", mao_obra_familiar="NAO",
+            objetivo="RENDA", propriedade=self.p["serraazul"], usuario=self.admin, horizonte_anos=8,
+            observacoes="Caso DEMONSTRATIVO desfavorável: mostra quando a proposta precisa ser ajustada.",
+        )
+        catalogo.aplicar_modelo(s2, "SAF_AMAZONIA")
+        FonteRecurso.objects.create(simulacao=s2, tipo="PROPRIO", situacao="CONFIRMADO", descricao="Venda de bezerros", valor=Decimal("3000"), ano=0, vem_da_atividade_atual=True)
+        FonteRecurso.objects.create(simulacao=s2, tipo="APOIO", situacao="PRETENDIDO", descricao="Edital ainda não identificado", valor=Decimal("20000"), ano=0)
+        FonteRecurso.objects.create(simulacao=s2, tipo="EMPRESTIMO", situacao="PRETENDIDO", descricao="Crédito rural (sem proposta)", valor=Decimal("40000"), ano=0)

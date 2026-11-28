@@ -1,0 +1,39 @@
+{% extends "base.html" %}{% load restaura %}
+{% block titulo %}Premissas e espécies{% endblock %}{% block titulo_topo %}Premissas e espécies{% endblock %}
+{% block conteudo %}
+<div class="cab-pagina"><div><div class="sobre">Revisão técnica</div><h1>Premissas e espécies de referência</h1>
+<p class="sub">Base pequena usada para montar os planos preliminares. Ao criar uma alternativa, os valores são copiados para a simulação e podem ser editados lá. Alterar esta base não muda simulações já feitas.</p></div></div>
+<div class="aviso aviso-atencao mb">{% icone 'alerta' %}<p>Todos os valores dos modelos (densidade de plantio, custos, produtividade, preços e início de produção) são <strong>DEMONSTRATIVOS</strong>, sem fonte validada. Os modelos ficam em <code>apps/simulador/catalogo.py</code>.</p></div>
+
+<div class="painel">
+  <div class="painel-cab"><h2>Espécies</h2><a class="btn btn-p" href="{% url 'carbono:especies' %}">Editar no cadastro de espécies</a></div>
+  <div class="tabela-wrap"><table class="tabela compacta">
+    <thead><tr><th>Espécie</th><th>Uso</th><th>Biomas de ocorrência (base)</th><th>Produz a partir do ano</th><th>Situação da fonte</th><th>Observação</th></tr></thead>
+    <tbody>{% for e in especies %}
+      <tr><td class="principal-cel">{{ e.nome_popular }}<small><em>{{ e.nome_cientifico }}</em></small></td><td class="pequeno">{{ e.uso_produtivo }}</td><td class="pequeno">{{ e.biomas_ocorrencia }}</td><td class="num">{{ e.inicio_producao_anos|default:"—" }}</td>
+      <td><span class="tag-fonte tag-{{ e.fonte_status }}">{{ e.get_fonte_status_display }}</span></td><td class="mudo pequeno">{{ e.compatibilidade_obs }} {{ e.fonte_premissas }}</td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+</div>
+
+{% for chave, m in modelos.items %}
+<details class="painel">
+  <summary class="painel-cab" style="cursor:pointer"><h2>{{ m.nome }}</h2><span class="mudo">{{ chave }} · valores por hectare</span></summary>
+  <div class="painel-corpo">
+    <p class="pequeno">{{ m.descricao }}</p>
+    <div class="tabela-wrap"><table class="tabela compacta"><thead><tr><th>Custo</th><th class="direita">Qtd/ha</th><th>Unid.</th><th class="direita">Preço</th><th>Anos</th><th>Natureza</th></tr></thead>
+    <tbody>{% for c in m.custos %}<tr><td>{{ c.1 }}</td><td class="direita num">{{ c.2 }}</td><td>{{ c.3 }}</td><td class="direita num">R$ {{ c.4 }}</td><td>{{ c.5 }}–{{ c.6 }}</td><td class="pequeno">{% if c.7 == 'F' %}família, se houver; senão contratada{% else %}dinheiro{% endif %}</td></tr>{% endfor %}
+    {% for c in m.custos_fixos %}<tr><td>{{ c.1 }}</td><td class="direita num">{{ c.2 }} (fixo)</td><td>{{ c.3 }}</td><td class="direita num">R$ {{ c.4 }}</td><td>{{ c.5 }}–{{ c.6 }}</td><td class="pequeno">dinheiro</td></tr>{% endfor %}
+    <tr><td>Cerca (se houver gado ou pastagem)</td><td class="direita num">perímetro</td><td>m</td><td class="direita num">R$ {{ cerca }}</td><td>0</td><td class="pequeno">dinheiro</td></tr></tbody></table></div>
+    <div class="tabela-wrap mt"><table class="tabela compacta"><thead><tr><th>Receita</th><th>Primeira venda</th><th>Plena</th><th class="direita">Qtd/ha inicial → plena</th><th class="direita">Preço</th><th class="direita">Custo de venda</th></tr></thead>
+    <tbody>{% for x in m.receitas %}<tr><td>{{ x.1 }}</td><td>ano {{ x.3 }}</td><td>ano {{ x.4 }}</td><td class="direita num">{{ x.6 }} → {{ x.7 }} {{ x.2 }}</td><td class="direita num">R$ {{ x.8 }}</td><td class="direita num">R$ {{ x.9 }}</td></tr>{% endfor %}</tbody></table></div>
+  </div>
+</details>
+{% endfor %}
+
+<div class="painel">
+  <div class="painel-cab"><h2>Caminhos de financiamento cadastrados</h2><a class="btn btn-p" href="/admin/simulador/oportunidadeapoio/">Editar no admin</a></div>
+  <div class="tabela-wrap"><table class="tabela compacta"><thead><tr><th>Nome</th><th>Categoria</th><th>Verificado</th><th>Fonte e data</th></tr></thead>
+  <tbody>{% for o in oportunidades %}<tr><td>{{ o.nome }}</td><td>{{ o.get_categoria_display }}</td><td>{% if o.verificada %}{% selo 'APROVADO' 'Sim' %}{% else %}{% selo 'NEUTRO' 'Só categoria' %}{% endif %}</td><td class="mudo pequeno">{{ o.fonte_oficial|default:"—" }} {% if o.data_verificacao %}· {{ o.data_verificacao|date:"d/m/Y" }}{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+</div>
+{% endblock %}

@@ -40,6 +40,14 @@ class Logout(auth_views.LogoutView):
 
 @login_required
 def inicio(request):
+    """MVP enxuto: o percurso principal é o simulador. Investidores seguem no painel de acompanhamento."""
+    if request.user.e_investidor:
+        return painel_tecnico(request)
+    return redirect("simulador:lista")
+
+
+@login_required
+def painel_tecnico(request):
     dados = indicadores.calcular(request.user)
     from apps.monitoramento.models import Alerta
 

@@ -31,8 +31,11 @@ def projetos(request):
     base = permissoes.projetos_visiveis(request.user).prefetch_related("propriedades")
     qs, filtros = filtrar(request, base, ["nome", "resumo", "propriedades__municipio"], {"status": "status"})
     qs = qs.distinct()
-    resumo = base.aggregate(solicitado=Sum("valor_solicitado"))
-    resumo["captado"] = Aporte.objects.filter(projeto__in=base).aggregate(t=Sum("valor"))["t"] or Decimal("0")
+    # Totais coerentes com o filtro aplicado (antes eram sempre globais).
+    filtrados = ProjetoRestauracao.objects.filter(pk__in=qs.values("pk"))
+    resumo = filtrados.aggregate(solicitado=Sum("valor_solicitado"))
+    resumo["captado"] = Aporte.objects.filter(projeto__in=filtrados).aggregate(t=Sum("valor"))["t"] or Decimal("0")
+    resumo["filtrado"] = bool(filtros["q"] or filtros["filtros_ativos"])
     return render(request, "financiamento/projetos.html", {
         **paginar(request, qs, 9), **filtros, "status_opcoes": ProjetoRestauracao.Status.choices, "resumo": resumo,
     })

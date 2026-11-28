@@ -1,0 +1,46 @@
+{% extends "base.html" %}{% load restaura %}
+{% block titulo %}Simulações{% endblock %}{% block titulo_topo %}Minhas simulações{% endblock %}
+{% block conteudo %}
+<div class="cab-pagina">
+  <div><div class="sobre">Restaura+ · simulador de recuperação</div>
+    <h1>Quanto custa recuperar a área, o que ela pode render e quanto falta financiar?</h1>
+    <p class="sub">Em 5 etapas: <strong>minha área → plano → custos e receitas → como financiar → resumo</strong>. Não precisa de CPF, documento nem mapa para começar. O resultado é uma estimativa preliminar, não uma promessa.</p>
+  </div>
+  <div class="acoes"><a class="btn btn-destaque" href="{% url 'simulador:nova' %}">{% icone 'mais' %}Nova simulação</a></div>
+</div>
+
+{% if linhas %}
+<div class="lista-projetos">
+  {% for l in linhas %}{% with s=l.s r=l.r %}
+  <article class="cartao-sim">
+    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
+      <h3 style="font-size:15px"><a href="{% if r %}{% url 'simulador:resumo' s.pk %}{% else %}{% url 'simulador:plano' s.pk %}{% endif %}">{{ s.nome_area }}</a></h3>
+      {% demo s %}
+    </div>
+    <div class="mudo pequeno">{{ s.municipio }}/{{ s.uf }} · {{ s.get_bioma_display }} · {{ s.area_recuperar_ha|num:1 }} de {{ s.area_total_ha|num:1 }} ha a recuperar</div>
+    {% if r %}
+      <div class="pequeno">Alternativa: <strong>{{ s.alternativa_ativa.nome }}</strong></div>
+      <dl class="dados" style="grid-template-columns:1fr 1fr;gap:8px 14px">
+        <div><dt>Investimento inicial</dt><dd>{{ r.indicadores.investimento_inicial|brl }}</dd></div>
+        <div><dt>Falta financiar</dt><dd class="{% if r.indicadores.precisa_buscar %}negativo{% else %}positivo{% endif %}">{{ r.indicadores.precisa_buscar|brl }}</dd></div>
+        <div><dt>Retorno com a produção</dt><dd>{% if r.indicadores.ano_retorno is not None %}ano {{ r.indicadores.ano_retorno }}{% else %}<span class="negativo">não ocorre em {{ s.horizonte_anos }} anos</span>{% endif %}</dd></div>
+        <div><dt>Próximos passos</dt><dd>{{ s.passos.count }}</dd></div>
+      </dl>
+    {% else %}
+      <p class="mudo pequeno" style="margin:0">Plano ainda não escolhido.</p>
+    {% endif %}
+    <div style="display:flex;gap:8px;margin-top:auto;flex-wrap:wrap">
+      <a class="btn btn-p btn-primario" href="{% if r %}{% url 'simulador:resumo' s.pk %}{% else %}{% url 'simulador:plano' s.pk %}{% endif %}">{% if r %}Ver resumo{% else %}Continuar{% endif %} {% icone 'seta' %}</a>
+      <a class="btn btn-p" href="{% url 'simulador:area' s.pk %}">{% icone 'editar' %}Editar</a>
+      <button class="btn btn-p btn-perigo" data-abrir-modal="modal-excluir" data-acao="{% url 'simulador:excluir' s.pk %}" data-texto="{{ s.nome_area }}" aria-label="Excluir">{% icone 'excluir' %}</button>
+    </div>
+  </article>
+  {% endwith %}{% endfor %}
+</div>
+{% else %}
+<div class="painel">{% url 'simulador:nova' as u_n %}{% vazio "Nenhuma simulação ainda" "Comece contando um pouco sobre a área que você quer recuperar." "folha" u_n "Nova simulação" %}</div>
+{% endif %}
+
+<div class="aviso aviso-neutro mt-g">{% icone 'info' %}<p>O simulador ajuda a organizar números e decisões. Ele <strong>não</strong> substitui a avaliação técnica, não aprova financiamento, não regulariza a área e não considera créditos de carbono no resultado.</p></div>
+{% include "core/_modal_excluir.html" %}
+{% endblock %}

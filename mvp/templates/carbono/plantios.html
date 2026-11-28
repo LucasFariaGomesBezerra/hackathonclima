@@ -23,7 +23,7 @@
     {% endfor %}</tbody>
   </table></div>
   {% include "core/_paginacao.html" %}
-  {% else %}{% url 'carbono:plantio_novo' as u_n %}{% vazio "Nenhum plantio encontrado" "Registre os plantios para acompanhar a área restaurada." "folha" u_n "Registrar plantio" %}{% endif %}
+  {% else %}{% url 'carbono:plantio_novo' as u_n %}{% vazio "Nenhum plantio encontrado" "Registre os plantios para acompanhar a área plantada." "folha" u_n "Registrar plantio" %}{% endif %}
 </div>
 {% include "core/_modal_excluir.html" %}
 {% endblock %}

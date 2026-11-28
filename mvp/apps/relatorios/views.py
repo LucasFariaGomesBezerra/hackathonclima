@@ -253,7 +253,7 @@ def impacto(request, pk):
     c = consolidar(props)
     rel.secao("Metas e resultados")
     rel.tabela(["Indicador", "Meta", "Realizado", "Natureza"], [
-        ["Área restaurada (ha)", num(pr.meta_area_ha, 1), num(plantado, 1), "Registro de plantio"],
+        ["Área plantada (ha) · atividade, não resultado comprovado", num(pr.meta_area_ha, 1), num(plantado, 1), "Registro de plantio"],
         ["Mudas plantadas", num(pr.meta_mudas), num(mudas), "Registro de plantio"],
         ["Estoque de carbono (tCO₂e)", "—", num(c["estoque_tco2e"], 1) if c["estoque_tco2e"] is not None else "indisponível", "ESTIMADO"],
         ["Remoção de carbono (tCO₂e)", "—", num(c["remocao_tco2e"], 1) if c["remocao_tco2e"] is not None else "indisponível", "ESTIMADO"],

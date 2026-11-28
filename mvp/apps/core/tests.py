@@ -99,7 +99,25 @@ class PainelTest(BaseDemo):
         for u in ["admin", "investidor", "agricultor", "tecnico"]:
             self.client.logout()
             self.entrar(u)
-            self.assertEqual(self.client.get("/").status_code, 200, u)
+            self.assertEqual(self.client.get("/", follow=True).status_code, 200, u)
+            self.assertEqual(self.client.get("/painel-tecnico/").status_code, 200, u)
+
+    def test_totais_de_projetos_respeitam_o_filtro(self):
+        from decimal import Decimal
+        from django.db.models import Sum
+
+        self.entrar("admin")
+        geral = self.client.get("/financiamento/").context["resumo"]
+        filtrado = self.client.get("/financiamento/?status=CAPTANDO").context["resumo"]
+        esperado = ProjetoRestauracao.objects.filter(status="CAPTANDO").aggregate(t=Sum("valor_solicitado"))["t"]
+        self.assertEqual(filtrado["solicitado"], esperado)
+        self.assertEqual(filtrado["captado"], Decimal("0"))
+        self.assertGreater(geral["solicitado"], filtrado["solicitado"])
+        self.assertTrue(filtrado["filtrado"])
+
+    def test_inicio_leva_ao_simulador(self):
+        self.entrar("agricultor")
+        self.assertRedirects(self.client.get("/"), "/simulador/")
 
 
 class AporteTest(BaseDemo):

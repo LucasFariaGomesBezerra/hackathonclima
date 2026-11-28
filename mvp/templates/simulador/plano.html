@@ -1,0 +1,93 @@
+{% extends "base.html" %}{% load restaura %}
+{% block titulo %}Plano · {{ sim.nome_area }}{% endblock %}{% block titulo_topo %}{{ sim.nome_area }} · Plano de recuperação{% endblock %}
+{% block conteudo %}
+{% include "simulador/_etapas.html" %}
+<div class="cab-pagina">
+  <div><div class="sobre">Etapa 2 de 5</div><h1>Plano de recuperação preliminar</h1>
+  <p class="sub">{{ sim.area_recuperar_ha|num:1 }} ha · {{ sim.get_condicao_area_display|lower }} · {{ sim.get_bioma_display }}. Escolha um ou dois modelos para comparar. Tudo é editável e os números vêm marcados como demonstrativos.</p></div>
+  {% demo sim %}
+</div>
+
+<div class="aviso aviso-atencao mb">{% icone 'alerta' %}<p>Áreas protegidas (APP e Reserva Legal) e o uso produtivo delas dependem de avaliação técnica e das regras aplicáveis. Este plano <strong>não</strong> é diagnóstico nem autorização.</p></div>
+
+<div class="painel">
+  <div class="painel-cab"><h2>Modelos de referência</h2><span class="mudo">base pequena e revisável · <a href="{% url 'simulador:premissas' %}">ver premissas</a></span></div>
+  <div class="tabela-wrap"><table class="tabela">
+    <thead><tr><th>Modelo</th><th>Indicado para</th><th>Compatibilidade com esta área</th><th></th></tr></thead>
+    <tbody>{% for chave, m, compat, obs in sugeridos %}
+      <tr>
+        <td class="principal-cel">{{ m.nome }}<small>{{ m.descricao|truncatechars:120 }}</small></td>
+        <td class="pequeno">{% for b in m.biomas %}{{ b|title }}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+        <td>{% if compat is None %}{% selo 'PENDENTE' 'Não verificada' %}{% elif compat %}{% selo 'APROVADO' 'Compatível com o bioma' %}{% else %}{% selo 'REJEITADO' 'Outro bioma' %}{% endif %}{% if obs %}<div class="mudo pequeno" style="margin-top:4px">{{ obs }}</div>{% endif %}</td>
+        <td class="direita">{% if chave in usados %}<span class="mudo pequeno">adicionado</span>{% else %}
+          <form method="post" action="{% url 'simulador:aplicar_modelo' sim.pk %}">{% csrf_token %}<input type="hidden" name="modelo" value="{{ chave }}"><button class="btn btn-p {% if compat %}btn-primario{% endif %}" type="submit">{% icone 'mais' %}Usar</button></form>{% endif %}</td>
+      </tr>
+    {% endfor %}</tbody>
+  </table></div>
+</div>
+
+{% if comparacao %}
+<div class="painel">
+  <div class="painel-cab"><h2>Comparar alternativas</h2><span class="mudo">horizonte de {{ sim.horizonte_anos }} anos · sem considerar fontes de recurso</span></div>
+  <div class="tabela-wrap"><table class="tabela">
+    <thead><tr><th>Alternativa</th><th class="direita">Investimento inicial</th><th class="direita">Custo total/ha</th><th class="direita">Receita bruta</th><th class="direita">Resultado acumulado<br><small>referência · conservador</small></th><th>Retorno com produção</th><th></th></tr></thead>
+    <tbody>{% for c in comparacao %}
+      <tr {% if c.alt.pk == sim.alternativa_ativa.pk %}class="destaque"{% endif %}>
+        <td class="principal-cel">{{ c.alt.nome }}</td>
+        <td class="direita num">{{ c.ref.investimento_inicial|brl }}</td>
+        <td class="direita num">{{ c.ref.custo_total_ha|brl }}</td>
+        <td class="direita num">{{ c.ref_totais.receita|brl }}</td>
+        <td class="direita num"><span class="{% if c.ref.acum_operacional_final < 0 %}negativo{% else %}positivo{% endif %}">{{ c.ref.acum_operacional_final|brl }}</span><br><small class="{% if c.con.acum_operacional_final < 0 %}negativo{% endif %}">{{ c.con.acum_operacional_final|brl }}</small></td>
+        <td>{% if c.ref.ano_retorno is not None %}ano {{ c.ref.ano_retorno }}{% else %}<span class="negativo">não ocorre</span>{% endif %}<small class="mudo" style="display:block">conservador: {% if c.con.ano_retorno is not None %}ano {{ c.con.ano_retorno }}{% else %}não ocorre{% endif %}</small></td>
+        <td class="direita">{% if c.alt.pk != sim.alternativa_ativa.pk %}<form method="post" action="{% url 'simulador:escolher' sim.pk c.alt.pk %}">{% csrf_token %}<input type="hidden" name="voltar" value="{% url 'simulador:plano' sim.pk %}"><button class="btn btn-p" type="submit">Escolher</button></form>{% else %}{% selo 'APROVADO' 'Escolhida' %}{% endif %}</td>
+      </tr>
+    {% endfor %}</tbody>
+  </table></div>
+</div>
+{% endif %}
+
+{% if alternativas %}
+<div class="alternativas mt">
+  {% for a in alternativas %}{% with alt=a.alt %}
+  <section class="painel alternativa {% if alt.pk == sim.alternativa_ativa.pk %}escolhida{% endif %}" style="margin:0">
+    <div class="painel-cab"><h2>{{ alt.nome }}</h2>
+      <div class="acoes">{% if alt.pk == sim.alternativa_ativa.pk %}{% selo 'APROVADO' 'Escolhida' %}{% else %}<form method="post" action="{% url 'simulador:escolher' sim.pk alt.pk %}">{% csrf_token %}<input type="hidden" name="voltar" value="{% url 'simulador:plano' sim.pk %}"><button class="btn btn-p" type="submit">Escolher</button></form>{% endif %}
+        <a class="btn btn-p" href="{% url 'simulador:alternativa_editar' sim.pk alt.pk %}" aria-label="Editar">{% icone 'editar' %}</a>
+        <button class="btn btn-p btn-perigo" data-abrir-modal="modal-excluir" data-acao="{% url 'simulador:alternativa_excluir' sim.pk alt.pk %}" data-texto="{{ alt.nome }}" aria-label="Remover">{% icone 'excluir' %}</button></div>
+    </div>
+    <div class="painel-corpo">
+      <p class="mudo pequeno">{{ alt.get_modelo_display }}. {{ alt.descricao }}</p>
+      <h3 style="margin:14px 0 6px">Espécies candidatas · {{ a.mudas|num }} mudas no total</h3>
+      <div class="tabela-wrap"><table class="tabela compacta">
+        <thead><tr><th>Espécie</th><th>Uso possível</th><th>Ocorre no bioma?</th><th class="direita">Mudas</th><th></th></tr></thead>
+        <tbody>{% for e in a.especies %}
+          <tr>
+            <td class="principal-cel">{{ e.ea.especie.nome_popular }}<small><em>{{ e.ea.especie.nome_cientifico }}</em></small></td>
+            <td class="pequeno">{{ e.ea.papel|default:e.ea.especie.uso_produtivo }}{% if e.ea.especie.inicio_producao_anos %}<br><span class="mudo">produz a partir do ano {{ e.ea.especie.inicio_producao_anos }} (premissa)</span>{% endif %}</td>
+            <td class="pequeno">{% if e.compat is None %}<span class="mudo">não verificado</span>{% elif e.compat %}<span class="positivo">sim, segundo a base</span>{% else %}<span class="negativo">não consta</span>{% endif %}<br><span class="tag-fonte tag-{{ e.ea.especie.fonte_status }}">{{ e.ea.especie.get_fonte_status_display }}</span></td>
+            <td class="direita num">{{ e.ea.mudas_por_ha }}/ha<br><strong>{{ e.total|num }}</strong></td>
+            <td><a class="btn btn-p" href="{% url 'simulador:especie_editar' sim.pk alt.pk e.ea.pk %}" aria-label="Editar">{% icone 'editar' %}</a></td>
+          </tr>
+        {% empty %}<tr><td colspan="5" class="mudo">Nenhuma espécie.</td></tr>{% endfor %}</tbody>
+      </table></div>
+      <a class="btn btn-p btn-texto" href="{% url 'simulador:especie_nova' sim.pk alt.pk %}">{% icone 'mais' %}Adicionar espécie</a>
+      <h3 style="margin:16px 0 6px">Etapas e cronograma</h3>
+      <ul class="linha-tempo">{% for e in alt.etapas_lista %}<li><p style="margin:0">{{ e }}</p></li>{% endfor %}</ul>
+      <h3 style="margin:6px 0 6px">Precisa de avaliação técnica</h3>
+      <ul class="lista-simples pequeno">{% for p in alt.pontos_lista %}<li>{{ p }}</li>{% endfor %}</ul>
+    </div>
+  </section>
+  {% endwith %}{% endfor %}
+</div>
+{% else %}
+<div class="painel mt">{% vazio "Nenhuma alternativa ainda" "Use um dos modelos acima como ponto de partida. Depois você ajusta espécies, custos e receitas." "folha" %}</div>
+{% endif %}
+
+{% if pontos %}<div class="aviso aviso-info mt">{% icone 'info' %}<div><strong>A confirmar com o técnico:</strong><ul class="lista-simples" style="margin-top:4px">{% for p in pontos %}<li>{{ p }}</li>{% endfor %}</ul></div></div>{% endif %}
+
+<div class="nav-etapas">
+  <a class="btn" href="{% url 'simulador:area' sim.pk %}">← Minha área</a>
+  {% if alternativas %}<a class="btn btn-primario" href="{% url 'simulador:custos' sim.pk %}">Custos e receitas {% icone 'seta' %}</a>{% endif %}
+</div>
+{% include "core/_modal_excluir.html" %}
+{% endblock %}

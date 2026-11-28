@@ -79,7 +79,7 @@ class ProjetoRestauracao(RegistroBase):
     publicado = models.BooleanField(
         "publicado como oportunidade", default=False, help_text="Visível para instituições e investidores cadastrados."
     )
-    meta_area_ha = models.DecimalField("meta de área restaurada (ha)", max_digits=10, decimal_places=2, default=0)
+    meta_area_ha = models.DecimalField("meta de área em recuperação (ha)", max_digits=10, decimal_places=2, default=0)
     meta_mudas = models.PositiveIntegerField("meta de mudas", default=0)
 
     class Meta:

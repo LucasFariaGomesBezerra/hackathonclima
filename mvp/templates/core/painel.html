@@ -36,7 +36,7 @@
 <div class="kpis">
   <div class="kpi"><div class="kpi-rotulo">{% icone 'propriedade' %}Propriedades</div><div class="kpi-valor">{{ amb.propriedades }}</div><div class="kpi-nota">{{ amb.agricultores }} agricultor{{ amb.agricultores|pluralize:"es" }}</div></div>
   <div class="kpi"><div class="kpi-rotulo">{% icone 'satelite' %}Hectares monitorados</div><div class="kpi-valor">{{ amb.ha_monitorados|num }}<small>ha</small></div><div class="kpi-nota">de {{ amb.ha_total|num }} ha cadastrados</div></div>
-  <div class="kpi destaque"><div class="kpi-rotulo">{% icone 'folha' %}Hectares em restauração</div><div class="kpi-valor">{{ amb.ha_restauracao|num:1 }}<small>ha</small></div><div class="kpi-nota">plantados de {{ amb.ha_destinados|num:1 }} ha destinados</div></div>
+  <div class="kpi destaque"><div class="kpi-rotulo">{% icone 'folha' %}Hectares plantados</div><div class="kpi-valor">{{ amb.ha_restauracao|num:1 }}<small>ha</small></div><div class="kpi-nota">atividade registrada, de {{ amb.ha_destinados|num:1 }} ha destinados; não é resultado ambiental comprovado</div></div>
   <div class="kpi"><div class="kpi-rotulo">{% icone 'arvore' %}Mudas plantadas</div><div class="kpi-valor">{{ amb.mudas|num }}</div></div>
   <div class="kpi"><div class="kpi-rotulo">{% icone 'carbono' %}Estoque estimado</div><div class="kpi-valor">{% if amb.estoque is not None %}{{ amb.estoque|num:1 }}<small>tCO₂e</small>{% else %}—{% endif %}</div><div class="kpi-nota">{% natureza 'ESTIMADO' %} {{ amb.props_com_estimativa }} com inventário</div></div>
   <div class="kpi"><div class="kpi-rotulo">{% icone 'mercado' %}Remoções estimadas</div><div class="kpi-valor">{% if amb.remocao is not None %}{{ amb.remocao|num:1 }}<small>tCO₂e</small>{% else %}—{% endif %}</div><div class="kpi-nota">entre inventários sucessivos</div></div>
@@ -98,7 +98,7 @@
 </div>
 
 <div class="grade g-2 mt">
-  <div class="painel"><div class="painel-cab"><h2>Evolução de hectares restaurados</h2><span class="mudo">acumulado de plantios</span></div><div class="painel-corpo"><div class="grafico"><canvas id="g-hectares"></canvas></div></div></div>
+  <div class="painel"><div class="painel-cab"><h2>Evolução de hectares plantados</h2><span class="mudo">atividade registrada · não é área restaurada comprovada</span></div><div class="painel-corpo"><div class="grafico"><canvas id="g-hectares"></canvas></div></div></div>
   <div class="painel"><div class="painel-cab"><h2>Evolução dos investimentos</h2><span class="mudo">acumulado, aportes × aplicado</span></div><div class="painel-corpo"><div class="grafico"><canvas id="g-aportes"></canvas></div></div></div>
   <div class="painel"><div class="painel-cab"><h2>Recursos aplicados por finalidade</h2><span class="mudo">desembolsos registrados</span></div><div class="painel-corpo"><div class="grafico"><canvas id="g-finalidades"></canvas></div></div></div>
   <div class="painel"><div class="painel-cab"><h2>Evolução do estoque de carbono estimado</h2>{% natureza 'ESTIMADO' %}</div><div class="painel-corpo"><div class="grafico"><canvas id="g-carbono"></canvas></div><p class="mudo pequeno" style="margin:8px 0 0">Estimativa preliminar por inventário de campo (biomassa acima do solo). Não é crédito de carbono.</p></div></div>

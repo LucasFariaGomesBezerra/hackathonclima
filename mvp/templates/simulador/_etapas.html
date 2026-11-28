@@ -1,0 +1,14 @@
+<nav class="passos-sim" aria-label="Etapas da simulação">
+  {% for chave, rotulo, feita in etapas %}
+    {% if sim %}
+      <a href="{% if chave == 'area' %}{% url 'simulador:area' sim.pk %}{% else %}{% url 'simulador:'|add:chave sim.pk %}{% endif %}" class="{% if etapa == chave %}atual{% elif feita %}feita{% endif %}" {% if etapa == chave %}aria-current="step"{% endif %} title="{{ rotulo }}">
+        <span class="n">{% if feita and etapa != chave %}✓{% else %}{{ forloop.counter }}{% endif %}</span><span class="rot">{{ rotulo }}</span>
+      </a>
+    {% else %}
+      <span class="{% if etapa == chave %}atual{% else %}bloqueada{% endif %}" title="{{ rotulo }}"><span class="n">{{ forloop.counter }}</span><span class="rot">{{ rotulo }}</span></span>
+    {% endif %}
+  {% endfor %}
+</nav>
+{% if sim %}
+<div class="imprimir-demo">{% if sim.demonstrativo %}DEMONSTRAÇÃO · dados fictícios · {% endif %}Simulação nº {{ sim.pk }} · {{ sim.nome_area }}</div>
+{% endif %}

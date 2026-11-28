@@ -15,6 +15,7 @@ urlpatterns = [
     path("financiamento/", include("apps.financiamento.urls")),
     path("mercado/", include("apps.mercado.urls")),
     path("relatorios/", include("apps.relatorios.urls")),
+    path("simulador/", include("apps.simulador.urls")),
 ]
 
 if settings.DEBUG:

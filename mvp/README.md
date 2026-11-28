@@ -1,12 +1,14 @@
-# Restaura+ · MVP v2
+# Restaura+ · MVP enxuto para a banca
 
-Plataforma de restauração produtiva e mercado de carbono para o Hackathon de Clima Cuiabá 2026 (Desafio 03 – Finanças verdes).
-Ela conecta agricultores, instituições financiadoras e o mercado de carbono em um fluxo rastreável:
+Simulador para o pequeno produtor de Mato Grosso que quer recuperar uma área degradada. Ele responde:
+**“Quanto preciso investir para recuperar esta área, quais receitas produtivas posso estimar, quanto falta financiar e qual é o próximo passo?”**
 
-**investimento → restauração → monitoramento → verificação → créditos certificados → comercialização → distribuição → reinvestimento**
+Percurso em 5 etapas: **1 · Minha área → 2 · Plano de recuperação → 3 · Custos e receitas → 4 · Como financiar → 5 · Resumo e próximos passos**.
+É uma estimativa preliminar: não promete rentabilidade, financiamento, regularização ambiental nem créditos de carbono.
 
-Prompt de origem: [../prompts/mvp/plataforma-restauracao-carbono-mvp.md](../prompts/mvp/plataforma-restauracao-carbono-mvp.md).
-O MVP v1 (React, só front) está arquivado em [_antigo/](_antigo/).
+Prompts de origem: [MVP enxuto](../prompts/mvp/mvp-enxuto-simulador.md) e [plataforma completa](../prompts/mvp/plataforma-restauracao-carbono-mvp.md).
+A plataforma completa (certificação, mercado de carbono, inventários, mapas e alertas) continua no código, fora da navegação principal:
+o administrador acessa pelo bloco **Módulos técnicos (fora do MVP)**. O MVP v1 em React está em [_antigo/](_antigo/).
 
 ## Como rodar (Windows, macOS ou Linux)
 
@@ -36,24 +38,27 @@ Abra http://127.0.0.1:8000. A tela de login tem atalhos para as contas de demons
 
 Senha de todos: `restaura2026`.
 
-Testes: `python manage.py test apps` (40 testes de permissões, cálculo de carbono, regras financeiras, fluxo de certificação e PDFs).
+Testes: `python manage.py test apps`, com 68 testes: 28 do simulador (validações, cálculo, fontes, empréstimo e percurso completo) e 40 da plataforma (permissões, regras e PDFs).
+
+No login, entre como **Ana Ribeiro** (`admin`) ou **José** (`agricultor`) e abra **Minhas simulações**. Há dois casos de DEMONSTRAÇÃO: um viável com apoio e um desfavorável.
 
 ## O que tem
 
-| Módulo | Telas principais |
+| Etapa | O que faz |
 |---|---|
-| 01 · Propriedades | Lista com busca/filtros/paginação; cadastro com desenho do polígono no mapa; detalhe com 8 abas (visão geral, mapa, diagnóstico, plano, monitoramento, carbono, documentos, investimentos); status com justificativa; agricultores com CPF protegido |
-| 02 · Monitoramento | Mapa geral (cor por status ou NDVI, camadas de uso do solo e alertas); alertas com histórico de tratamento; ocorrências de campo; visitas técnicas; fotos; comparação de períodos; consulta Sentinel-2; importação de focos do INPE |
-| 03 · Carbono | Painel separando ESTIMADO, VERIFICADO, EMITIDO e COMERCIALIZADO; plantios; inventários com medições de DAP e altura; recálculo da estimativa; espécies; metodologia documentada |
-| 04 · Financiamento | Oportunidades; página do projeto com valor solicitado, captado e pendente, plano de aplicação, aportes, desembolsos e histórico; registro de aporte por modal; instituições; transparência financeira |
-| 05 · Mercado de carbono | Fluxo de 11 etapas com requisitos que bloqueiam o avanço; checklist documental; contratos de direitos e consentimentos; validações e verificações; emissões; transações; distribuição de receitas |
-| Painel e gestão | Indicadores ambientais, financeiros e de certificação, 6 gráficos e mapa; 9 relatórios PDF; usuários; histórico de alterações; página de integrações |
+| 1 · Minha área | Pede só o essencial: nome, município/UF, bioma (com “não sei”), área total e a recuperar, atividade, condição, água, mão de obra e objetivo. Não pede CPF, documento nem mapa. |
+| 2 · Plano | Modelos de referência (SAF do Cerrado, SAF de cacau e castanha, regeneração assistida), com compatibilidade por bioma, espécies candidatas, cronograma, pontos de avaliação técnica e comparação entre alternativas. |
+| 3 · Custos e receitas | Itens editáveis (quantidade, unidade, preço, período, natureza, origem da premissa); trabalho da família fora do caixa; receitas com início, rampa e fim; cenários de referência e conservador com premissas visíveis; fluxo anual e acumulado; ano de retorno só com a venda de produtos. |
+| 4 · Como financiar | Recurso próprio (sinalizando o que vem da atividade atual), apoio e empréstimo; só o confirmado entra no caixa; maior falta de caixa e ano; tabela SAC/Price que não gera parcela se faltar condição; caminhos de financiamento (o Floresta+ verificado em fonte oficial; os demais só como categoria). |
+| 5 · Resumo | Resposta em linguagem simples, incertezas, premissas e limites, 3 próximos passos editáveis, impressão e PDF. |
+
+Também foram corrigidos dois pontos da plataforma antiga: os totais da tela de projetos agora respeitam o filtro, e "hectares restaurados" passou a se chamar "hectares plantados".
 
 ## Documentação
 
 - [docs/ARQUITETURA.md](docs/ARQUITETURA.md): arquitetura, modelo de dados, permissões e decisões
 - [docs/INTEGRACOES.md](docs/INTEGRACOES.md): o que é real, o que depende de credencial e o que é demonstrativo
-- [docs/ROTEIRO-DEMO.md](docs/ROTEIRO-DEMO.md): roteiro da apresentação ao vivo
+- [docs/ROTEIRO-DEMO.md](docs/ROTEIRO-DEMO.md): roteiro da banca (5 minutos, dois casos)
 - [docs/METODOLOGIA-CARBONO.md](docs/METODOLOGIA-CARBONO.md): como a estimativa é calculada e seus limites
 
 ## Avisos

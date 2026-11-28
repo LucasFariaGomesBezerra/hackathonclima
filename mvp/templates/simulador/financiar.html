@@ -1,0 +1,96 @@
+{% extends "base.html" %}{% load restaura %}
+{% block titulo %}Como financiar · {{ sim.nome_area }}{% endblock %}{% block titulo_topo %}{{ sim.nome_area }} · Como financiar{% endblock %}
+{% block conteudo %}
+{% include "simulador/_etapas.html" %}
+{% with i=r.indicadores %}
+<div class="cab-pagina">
+  <div><div class="sobre">Etapa 4 de 5 · cenário {{ r.cenario_rotulo }}</div><h1>Como financiar</h1>
+  <p class="sub">Quanto a família pode aportar, quanto apoio já está confirmado e quanto ainda falta. Só o que está <strong>confirmado</strong> conta como dinheiro disponível.</p></div>
+  <div class="acoes nao-imprimir">
+    <a class="btn btn-p" href="{% url 'simulador:fonte_nova' sim.pk %}?tipo=PROPRIO">{% icone 'mais' %}Recurso próprio</a>
+    <a class="btn btn-p" href="{% url 'simulador:fonte_nova' sim.pk %}?tipo=APOIO">{% icone 'mais' %}Apoio</a>
+    <a class="btn btn-p" href="{% url 'simulador:fonte_nova' sim.pk %}?tipo=EMPRESTIMO">{% icone 'mais' %}Empréstimo</a>
+  </div>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><div class="kpi-rotulo">A família pode aportar (confirmado)</div><div class="kpi-valor">{{ resumo.proprio_confirmado|brl_curto }}</div><div class="kpi-nota">{% if r.totais.proprio_atividade %}{{ r.totais.proprio_atividade|brl }} vêm da atividade atual{% else %}ao longo do horizonte{% endif %}</div></div>
+  <div class="kpi"><div class="kpi-rotulo">Apoio confirmado</div><div class="kpi-valor">{{ resumo.apoio_confirmado|brl_curto }}</div><div class="kpi-nota">não reembolsável</div></div>
+  <div class="kpi"><div class="kpi-rotulo">Empréstimo confirmado</div><div class="kpi-valor">{{ resumo.emprestimo_confirmado|brl_curto }}</div><div class="kpi-nota">juros no horizonte: {{ r.totais.juros|brl }}</div></div>
+  <div class="kpi destaque"><div class="kpi-rotulo">Ainda precisa buscar</div><div class="kpi-valor {% if i.precisa_buscar %}negativo{% else %}positivo{% endif %}">{{ i.precisa_buscar|brl_curto }}</div><div class="kpi-nota">{% if i.precisa_buscar %}maior falta de caixa no <strong>ano {{ i.ano_maior_falta }}</strong>{% else %}caixa não fica negativo{% endif %}</div></div>
+  <div class="kpi"><div class="kpi-rotulo">Pretendidos (não contados)</div><div class="kpi-valor mudo">{{ resumo.pretendido|brl_curto }}</div><div class="kpi-nota">se conseguir, sobra {{ i.saldo_final_com_pretendidos|brl_curto }} no fim</div></div>
+</div>
+<div class="aviso aviso-neutro mt">{% icone 'info' %}<p>Apoio e empréstimo cobrem a falta de caixa, mas <strong>não tornam a recuperação rentável</strong>: o resultado da produção continua {% if i.acum_operacional_final < 0 %}<strong class="negativo">negativo ({{ i.acum_operacional_final|brl }})</strong>{% else %}{{ i.acum_operacional_final|brl }}{% endif %} no horizonte, como na etapa anterior.</p></div>
+{% for tom, texto in r.avisos %}{% if tom != 'info' %}<div class="aviso aviso-{% if tom == 'perigo' %}perigo{% else %}atencao{% endif %}" style="margin-top:8px">{% icone 'alerta' %}<p>{{ texto }}</p></div>{% endif %}{% endfor %}
+
+<div class="painel mt">
+  <div class="painel-cab"><h2>Fontes de recurso</h2></div>
+  {% if fontes %}
+  <div class="tabela-wrap"><table class="tabela">
+    <thead><tr><th>Fonte</th><th>Tipo</th><th>Situação</th><th>Quando</th><th class="direita">Valor</th><th></th></tr></thead>
+    <tbody>{% for f in fontes %}
+      <tr {% if f.situacao == 'PRETENDIDO' %}class="subtle"{% endif %}>
+        <td class="principal-cel">{{ f.descricao }}{% if f.vem_da_atividade_atual %}<small>vem da renda da atividade atual: não é receita da recuperação</small>{% endif %}{% if f.tipo == 'EMPRESTIMO' %}<small>{% if f.condicoes_completas %}{{ f.taxa_pct|num:2 }}% por período {{ f.get_periodicidade_display|lower }} · {{ f.prazo_periodos }} períodos · carência {{ f.carencia_periodos }} · {{ f.get_sistema_display }}{% if f.condicoes_origem %} · {{ f.condicoes_origem }}{% endif %}{% else %}<span class="negativo">faltam: {{ f.condicoes_faltando|join:", " }}</span>{% endif %}</small>{% endif %}</td>
+        <td>{{ f.get_tipo_display }}</td>
+        <td>{% if f.situacao == 'CONFIRMADO' %}{% selo 'APROVADO' 'Confirmado' %}{% else %}{% selo 'PENDENTE' 'Pretendido' %}{% endif %}</td>
+        <td class="num">ano {{ f.ano }}{% if f.repetir_ate_ano %} a {{ f.repetir_ate_ano }}{% endif %}</td>
+        <td class="direita num">{{ f.valor|brl }}{% if f.repetir_ate_ano %}<small class="mudo" style="display:block">por ano</small>{% endif %}</td>
+        <td><a class="btn btn-p nao-imprimir" href="{% url 'simulador:fonte_editar' sim.pk f.pk %}" aria-label="Editar">{% icone 'editar' %}</a></td>
+      </tr>
+    {% endfor %}</tbody>
+  </table></div>
+  {% else %}{% vazio "Nenhuma fonte cadastrada" "Comece pelo que a família consegue colocar e em que ano." "aporte" %}{% endif %}
+</div>
+
+<div class="painel">
+  <div class="painel-cab"><h2>Fluxo de caixa com as fontes</h2><span class="mudo">confirmados no caixa · pretendidos só na última coluna</span></div>
+  <div class="tabela-wrap"><table class="tabela compacta">
+    <thead><tr><th>Ano</th><th class="direita">Resultado da produção</th><th class="direita">Próprio</th><th class="direita">Apoio</th><th class="direita">Empréstimo entra</th><th class="direita">Juros</th><th class="direita">Principal</th><th class="direita">Saldo do ano</th><th class="direita">Caixa acumulado</th><th class="direita">Se os pretendidos vierem</th></tr></thead>
+    <tbody>{% for l in r.linhas %}
+      <tr {% if l.ano == i.ano_maior_falta and i.precisa_buscar %}class="destaque"{% endif %}>
+        <td class="num">{{ l.ano }}</td>
+        <td class="direita num {% if l.operacional < 0 %}negativo{% endif %}">{{ l.operacional|brl }}</td>
+        <td class="direita num">{{ l.proprio|brl }}</td><td class="direita num">{{ l.apoio|brl }}</td><td class="direita num">{{ l.emprestimo|brl }}</td>
+        <td class="direita num">{{ l.juros|brl }}</td><td class="direita num">{{ l.principal|brl }}</td>
+        <td class="direita num {% if l.saldo < 0 %}negativo{% endif %}">{{ l.saldo|brl }}</td>
+        <td class="direita num {% if l.acumulado < 0 %}negativo{% else %}positivo{% endif %}"><strong>{{ l.acumulado|brl }}</strong></td>
+        <td class="direita num mudo">{{ l.acumulado_com_pretendidos|brl }}</td>
+      </tr>
+    {% endfor %}</tbody>
+  </table></div>
+  <div class="painel-corpo" style="border-top:1px solid var(--borda)"><p class="mudo pequeno" style="margin:0">Linha destacada: ano da maior falta de caixa. Empréstimo: taxa por período de pagamento, juros pagos durante a carência, prazo inclui a carência e cada parcela cai no ano em que o período termina.</p></div>
+</div>
+
+{% for e in r.emprestimos %}{% if e.parcelas %}
+<details class="painel">
+  <summary class="painel-cab" style="cursor:pointer"><h2>Parcelas · {{ e.fonte.descricao }}</h2><span class="mudo">{{ e.parcelas|length }} períodos · juros totais {{ e.total_juros|brl }}{% if not e.confirmado %} · pretendido, fora do caixa{% endif %}</span></summary>
+  <div class="tabela-wrap"><table class="tabela compacta"><thead><tr><th>Período</th><th>Ano</th><th class="direita">Juros</th><th class="direita">Amortização</th><th class="direita">Parcela</th><th class="direita">Saldo devedor</th></tr></thead>
+  <tbody>{% for p in e.parcelas %}<tr {% if p.carencia %}class="subtle"{% endif %}><td>{{ p.periodo }}{% if p.carencia %} (carência){% endif %}</td><td>{{ p.ano }}</td><td class="direita num">{{ p.juros|brl }}</td><td class="direita num">{{ p.amortizacao|brl }}</td><td class="direita num">{{ p.parcela|brl }}</td><td class="direita num">{{ p.saldo|brl }}</td></tr>{% endfor %}</tbody></table></div>
+</details>
+{% endif %}{% endfor %}
+
+<div class="secao-titulo"><h2>Caminhos possíveis</h2><span class="mudo">nenhuma proposta é enviada pela plataforma</span></div>
+{% for categoria, lista in oportunidades.items %}
+<div class="painel">
+  <div class="painel-cab"><h2>{{ categoria }}</h2></div>
+  <div class="painel-corpo sem-pad">{% for o in lista %}
+    <div style="padding:14px 18px;border-bottom:1px solid var(--borda)">
+      <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><strong>{{ o.nome }}</strong>{% if o.verificada %}{% selo 'APROVADO' 'Verificado em fonte oficial' %}{% else %}{% selo 'NEUTRO' 'Categoria de apoio · sem oportunidade verificada' %}{% endif %}</div>
+      {% if o.situacao %}<p class="pequeno" style="margin:6px 0 0"><strong>Situação:</strong> {{ o.situacao }}</p>{% endif %}
+      {% if o.aplica_a %}<p class="pequeno" style="margin:4px 0 0"><strong>Quando se aplica:</strong> {{ o.aplica_a }}</p>{% endif %}
+      {% if o.abrangencia %}<p class="pequeno" style="margin:4px 0 0"><strong>Abrangência:</strong> {{ o.abrangencia }}</p>{% endif %}
+      {% if o.requisitos %}<p class="pequeno" style="margin:4px 0 0"><strong>Requisitos:</strong> {{ o.requisitos }}</p>{% endif %}
+      {% if o.documentos %}<p class="pequeno" style="margin:4px 0 0"><strong>Documentos:</strong> {{ o.documentos }}</p>{% endif %}
+      {% if o.proximo_passo %}<p class="pequeno" style="margin:4px 0 0"><strong>Próximo passo:</strong> {{ o.proximo_passo }}</p>{% endif %}
+      {% if o.verificada %}<p class="mudo pequeno" style="margin:4px 0 0">Fonte: {{ o.fonte_oficial }} · verificado em {{ o.data_verificacao|date:"d/m/Y" }}</p>{% endif %}
+    </div>
+  {% endfor %}</div>
+</div>
+{% empty %}<div class="painel">{% vazio "Nenhum caminho cadastrado" "" "financiamento" %}</div>{% endfor %}
+
+<div class="nav-etapas">
+  <a class="btn" href="{% url 'simulador:custos' sim.pk %}">← Custos e receitas</a>
+  <a class="btn btn-primario" href="{% url 'simulador:resumo' sim.pk %}">Resumo e próximos passos {% icone 'seta' %}</a>
+</div>
+{% endwith %}
+{% endblock %}

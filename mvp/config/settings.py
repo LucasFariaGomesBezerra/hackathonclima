@@ -53,6 +53,7 @@ INSTALLED_APPS = [
     "apps.financiamento",
     "apps.mercado",
     "apps.relatorios",
+    "apps.simulador",
 ]
 
 MIDDLEWARE = [

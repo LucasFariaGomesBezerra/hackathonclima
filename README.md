@@ -41,13 +41,14 @@ mvp/                          MVP v2: plataforma Django (v1 em React arquivado e
 | **Canvas: todos os post-its numa folha** | [docs/04-canvas/canvas-resumo.pdf](docs/04-canvas/canvas-resumo.pdf) |
 | Canvas, uma resposta por PDF | [docs/04-canvas/](docs/04-canvas/): `0-minha-ideia`, `1.1`, `1.2`, `2.1`, `2.2`, `2.3`, `2.4` (fontes HTML em `html/`) |
 | Edital Floresta+ Amazônia (PSA), resumido | [docs/05-referencias/floresta-mais-amazonia/resumo.md](docs/05-referencias/floresta-mais-amazonia/resumo.md) |
-| Prompt do MVP v2 (plataforma completa) | [prompts/mvp/plataforma-restauracao-carbono-mvp.md](prompts/mvp/plataforma-restauracao-carbono-mvp.md) |
+| **Prompt do MVP enxuto (simulador, em uso)** | [prompts/mvp/mvp-enxuto-simulador.md](prompts/mvp/mvp-enxuto-simulador.md) |
+| Prompt da plataforma completa (preservada fora do MVP) | [prompts/mvp/plataforma-restauracao-carbono-mvp.md](prompts/mvp/plataforma-restauracao-carbono-mvp.md) |
 | Prompt do MVP v1 (histórico) | [prompts/mvp/restaura-plus-mvp.md](prompts/mvp/restaura-plus-mvp.md) |
 | **Roteiro da demonstração ao vivo** | [mvp/docs/ROTEIRO-DEMO.md](mvp/docs/ROTEIRO-DEMO.md) |
 | Arquitetura, integrações e metodologia de carbono do MVP | [mvp/docs/](mvp/docs/) |
 
 ### Código
-O MVP v2 fica em [mvp/](mvp/): plataforma Django com os 5 módulos, perfis de acesso, mapas, PDFs e base de demonstração.
+O MVP fica em [mvp/](mvp/): simulador em 5 etapas (área → plano → custos e receitas → como financiar → resumo), em Django. A plataforma completa continua no código, fora da navegação principal.
 O [mvp/README.md](mvp/README.md) traz instalação, contas de demonstração e links para arquitetura, integrações e roteiro.
 
 ```bash

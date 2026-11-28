@@ -259,6 +259,21 @@ class Especie(RegistroBase):
         help_text="Necessária para a estimativa alométrica. Sem ela, a espécie fica fora do cálculo.",
     )
     fonte_densidade = models.CharField("fonte da densidade", max_length=200, blank=True)
+    # --- campos do simulador (MVP enxuto); todos opcionais, migração não destrutiva ---
+    biomas_ocorrencia = models.CharField(
+        "biomas de ocorrência conhecida", max_length=120, blank=True,
+        help_text="Códigos separados por vírgula: CERRADO, AMAZONIA, PANTANAL, TRANSICAO. Nativa do Brasil não significa adequada a qualquer região.",
+    )
+    compatibilidade_obs = models.CharField("observação de compatibilidade regional", max_length=300, blank=True)
+    inicio_producao_anos = models.PositiveSmallIntegerField(
+        "início estimado da produção (anos após o plantio)", null=True, blank=True
+    )
+    fonte_status = models.CharField(
+        "situação da fonte das premissas", max_length=20,
+        choices=[("DEMONSTRATIVO", "Demonstrativo"), ("PENDENTE", "Pendente de validação"), ("VALIDADO", "Validado com fonte")],
+        default="PENDENTE",
+    )
+    fonte_premissas = models.CharField("fonte das premissas", max_length=300, blank=True)
 
     class Meta:
         verbose_name = "espécie"
@@ -350,3 +365,10 @@ class Atividade(RegistroBase):
 
     def __str__(self):
         return f"{self.get_tipo_display()} · {self.data:%d/%m/%Y}"
+
+
+def especie_ocorre_no_bioma(especie, bioma):
+    """True/False quando há informação; None quando a ocorrência não está cadastrada ou o bioma é desconhecido."""
+    if not especie.biomas_ocorrencia or not bioma or bioma == "NAO_SEI":
+        return None
+    return bioma in [b.strip() for b in especie.biomas_ocorrencia.split(",")]

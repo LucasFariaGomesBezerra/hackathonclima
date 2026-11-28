@@ -18,59 +18,54 @@
     </a>
     <nav class="nav">
       {% with u=request.user %}
+      {% if u.e_investidor %}
       <a class="{% ativo 'core:inicio' True %}" href="{% url 'core:inicio' %}" title="Painel">{% icone 'painel' %}<span>Painel</span></a>
-
       <div class="nav-grupo">
-        <div class="nav-titulo">Propriedades</div>
-        <a class="{% ativo 'propriedades:lista' True %}" href="{% url 'propriedades:lista' %}" title="Propriedades">{% icone 'propriedade' %}<span>{% if u.e_agricultor %}Minhas propriedades{% elif u.e_tecnico %}Propriedades atribuídas{% else %}Propriedades{% endif %}</span></a>
-        {% if u.e_admin %}<a class="{% ativo 'propriedades:agricultores' %}" href="{% url 'propriedades:agricultores' %}" title="Agricultores">{% icone 'agricultor' %}<span>Agricultores</span></a>{% endif %}
+        <div class="nav-titulo">Apoio</div>
+        <a class="{% ativo 'financiamento:projetos' %}" href="{% url 'financiamento:projetos' %}" title="Oportunidades">{% icone 'financiamento' %}<span>Oportunidades</span></a>
+        <a class="{% ativo 'financiamento:transparencia' %}" href="{% url 'financiamento:transparencia' %}" title="Meus aportes">{% icone 'transparencia' %}<span>Meus aportes</span></a>
+        <a class="{% ativo 'propriedades:lista' %}" href="{% url 'propriedades:lista' %}" title="Propriedades">{% icone 'propriedade' %}<span>Propriedades apoiadas</span></a>
       </div>
-
-      {% if not u.e_investidor %}
+      {% else %}
+      <div class="nav-grupo" style="margin-top:4px">
+        <div class="nav-titulo">Simular a recuperação</div>
+        <a class="{% ativo 'simulador:lista' True %}" href="{% url 'simulador:lista' %}" title="Simulações">{% icone 'painel' %}<span>Minhas simulações</span></a>
+        <a class="{% ativo 'simulador:nova' %}" href="{% url 'simulador:nova' %}" title="Nova simulação">{% icone 'mais' %}<span>Nova simulação</span></a>
+        <a class="{% ativo 'simulador:passos' %}" href="{% url 'simulador:passos' %}" title="Próximos passos">{% icone 'check' %}<span>Próximos passos</span></a>
+      </div>
       <div class="nav-grupo">
-        <div class="nav-titulo">Monitoramento</div>
-        <a class="{% ativo 'monitoramento:mapa' %}" href="{% url 'monitoramento:mapa' %}" title="Mapa de monitoramento">{% icone 'satelite' %}<span>Mapa e vegetação</span></a>
-        <a class="{% ativo 'monitoramento:alertas' %}" href="{% url 'monitoramento:alertas' %}" title="Alertas">{% icone 'alerta' %}<span>Alertas e ocorrências</span></a>
-        <a class="{% ativo 'monitoramento:visitas' %}" href="{% url 'monitoramento:visitas' %}" title="Visitas técnicas">{% icone 'vistoria' %}<span>Visitas técnicas</span></a>
+        <div class="nav-titulo">Acompanhar</div>
+        <a class="{% ativo 'propriedades:lista' %}" href="{% url 'propriedades:lista' %}" title="Propriedades">{% icone 'propriedade' %}<span>{% if u.e_agricultor %}Minha propriedade{% else %}Propriedades e planos{% endif %}</span></a>
+        <a class="{% ativo 'monitoramento:visitas' %}" href="{% url 'monitoramento:visitas' %}" title="Registros de campo">{% icone 'vistoria' %}<span>Registros de campo</span></a>
+        <a class="{% ativo 'financiamento:projetos' %}" href="{% url 'financiamento:projetos' %}" title="Projetos e apoios">{% icone 'financiamento' %}<span>Projetos e apoios</span></a>
+      </div>
+      {% if u.e_admin or u.e_tecnico %}
+      <div class="nav-grupo">
+        <div class="nav-titulo">Revisar</div>
+        <a class="{% ativo 'simulador:premissas' %}" href="{% url 'simulador:premissas' %}" title="Premissas e espécies">{% icone 'folha' %}<span>Premissas e espécies</span></a>
+        {% if u.e_admin %}<a class="{% ativo 'core:usuarios' %}" href="{% url 'core:usuarios' %}" title="Usuários">{% icone 'usuarios' %}<span>Usuários</span></a>{% endif %}
       </div>
       {% endif %}
-
-      <div class="nav-grupo">
-        <div class="nav-titulo">Carbono</div>
-        <a class="{% ativo 'carbono:painel' True %}" href="{% url 'carbono:painel' %}" title="Painel de carbono">{% icone 'carbono' %}<span>Impacto e carbono</span></a>
-        {% if not u.e_investidor %}
-        <a class="{% ativo 'carbono:plantios' %}" href="{% url 'carbono:plantios' %}" title="Plantios">{% icone 'folha' %}<span>Plantios</span></a>
-        <a class="{% ativo 'carbono:inventarios' %}" href="{% url 'carbono:inventarios' %}" title="Inventários">{% icone 'regua' %}<span>Inventários de campo</span></a>
-        {% endif %}
-        {% if u.e_admin or u.e_tecnico %}
-        <a class="{% ativo 'carbono:especies' %}" href="{% url 'carbono:especies' %}" title="Espécies">{% icone 'arvore' %}<span>Espécies</span></a>
-        {% endif %}
-        <a class="{% ativo 'carbono:metodologias' %}" href="{% url 'carbono:metodologias' %}" title="Metodologia">{% icone 'info' %}<span>Metodologia</span></a>
-      </div>
-
-      <div class="nav-grupo">
-        <div class="nav-titulo">Financiamento</div>
-        <a class="{% ativo 'financiamento:projetos' %}" href="{% url 'financiamento:projetos' %}" title="Projetos">{% icone 'financiamento' %}<span>{% if u.e_investidor %}Oportunidades{% else %}Projetos de restauração{% endif %}</span></a>
-        <a class="{% ativo 'financiamento:transparencia' %}" href="{% url 'financiamento:transparencia' %}" title="Transparência">{% icone 'transparencia' %}<span>{% if u.e_investidor %}Meus aportes{% else %}Transparência financeira{% endif %}</span></a>
-        {% if u.e_admin %}<a class="{% ativo 'financiamento:instituicoes' %}" href="{% url 'financiamento:instituicoes' %}" title="Instituições">{% icone 'instituicao' %}<span>Instituições</span></a>{% endif %}
-      </div>
-
-      <div class="nav-grupo">
-        <div class="nav-titulo">Mercado de carbono</div>
-        <a class="{% ativo 'mercado:projetos' %}" href="{% url 'mercado:projetos' %}" title="Projetos de carbono">{% icone 'certificado' %}<span>Certificação</span></a>
-        <a class="{% ativo 'mercado:creditos' %}" href="{% url 'mercado:creditos' %}" title="Créditos">{% icone 'mercado' %}<span>Créditos e transações</span></a>
-        {% if u.e_admin %}<a class="{% ativo 'mercado:auditoras' %}" href="{% url 'mercado:auditoras' %}" title="Auditoras e padrões">{% icone 'auditoria' %}<span>Auditoras e padrões</span></a>{% endif %}
-      </div>
-
-      <div class="nav-grupo">
-        <div class="nav-titulo">Gestão</div>
-        <a class="{% ativo 'relatorios:inicio' %}" href="{% url 'relatorios:inicio' %}" title="Relatórios">{% icone 'relatorio' %}<span>Relatórios PDF</span></a>
-        {% if u.e_admin %}
-        <a class="{% ativo 'core:usuarios' %}" href="{% url 'core:usuarios' %}" title="Usuários">{% icone 'usuarios' %}<span>Usuários</span></a>
-        <a class="{% ativo 'core:historico' %}" href="{% url 'core:historico' %}" title="Histórico">{% icone 'historico' %}<span>Histórico de alterações</span></a>
-        {% endif %}
-        <a class="{% ativo 'core:integracoes' %}" href="{% url 'core:integracoes' %}" title="Integrações e dados">{% icone 'integracao' %}<span>Integrações e dados</span></a>
-      </div>
+      {% if u.e_admin %}
+      <details class="nav-grupo nav-tecnico">
+        <summary class="nav-titulo" title="Módulos preservados, fora do percurso do MVP">Módulos técnicos (fora do MVP)</summary>
+        <a href="{% url 'core:painel_tecnico' %}">{% icone 'mercado' %}<span>Painel técnico</span></a>
+        <a href="{% url 'monitoramento:mapa' %}">{% icone 'satelite' %}<span>Mapa e vegetação</span></a>
+        <a href="{% url 'monitoramento:alertas' %}">{% icone 'alerta' %}<span>Alertas</span></a>
+        <a href="{% url 'carbono:painel' %}">{% icone 'carbono' %}<span>Carbono (exploratório)</span></a>
+        <a href="{% url 'carbono:plantios' %}">{% icone 'folha' %}<span>Plantios</span></a>
+        <a href="{% url 'carbono:inventarios' %}">{% icone 'regua' %}<span>Inventários</span></a>
+        <a href="{% url 'financiamento:transparencia' %}">{% icone 'transparencia' %}<span>Transparência</span></a>
+        <a href="{% url 'financiamento:instituicoes' %}">{% icone 'instituicao' %}<span>Instituições</span></a>
+        <a href="{% url 'mercado:projetos' %}">{% icone 'certificado' %}<span>Certificação</span></a>
+        <a href="{% url 'mercado:creditos' %}">{% icone 'mercado' %}<span>Créditos</span></a>
+        <a href="{% url 'mercado:auditoras' %}">{% icone 'auditoria' %}<span>Auditoras e padrões</span></a>
+        <a href="{% url 'relatorios:inicio' %}">{% icone 'relatorio' %}<span>Relatórios técnicos</span></a>
+        <a href="{% url 'core:historico' %}">{% icone 'historico' %}<span>Histórico</span></a>
+        <a href="{% url 'core:integracoes' %}">{% icone 'integracao' %}<span>Integrações</span></a>
+      </details>
+      {% endif %}
+      {% endif %}
       {% endwith %}
     </nav>
     <div class="sidebar-rodape">Hackathon de Clima Cuiabá 2026<br>Desafio 03 · Finanças verdes</div>

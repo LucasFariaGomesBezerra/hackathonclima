@@ -1,0 +1,128 @@
+{% extends "base.html" %}{% load restaura %}
+{% block titulo %}Custos e receitas · {{ sim.nome_area }}{% endblock %}{% block titulo_topo %}{{ sim.nome_area }} · Custos e receitas{% endblock %}
+{% block conteudo %}
+{% include "simulador/_etapas.html" %}
+{% with i=r.indicadores %}
+<div class="cab-pagina">
+  <div><div class="sobre">Etapa 3 de 5 · {{ alt.nome }}</div><h1>Custos e receitas</h1>
+  <p class="sub">Quanto a recuperação custa, quando a produção pode começar e se a venda dos produtos paga o investimento. Apoios e empréstimos ficam na próxima etapa: aqui não contam como receita.</p></div>
+  {% demo sim %}
+</div>
+
+<form method="post" class="painel nao-imprimir" novalidate>{% csrf_token %}
+  <div class="painel-cab"><h2>Premissas da simulação</h2><span class="mudo">visíveis e editáveis · nenhum percentual escondido</span></div>
+  <div class="painel-corpo">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 16px">
+      {% for campo in pf %}{% include "core/_campo.html" %}{% endfor %}
+    </div>
+    <button class="btn btn-primario btn-p" type="submit">Recalcular</button>
+    <span class="mudo pequeno" style="margin-left:8px">Ano 0 = implantação. Valores nominais, sem correção nem desconto.</span>
+  </div>
+</form>
+
+<div class="painel" id="resultado">
+  <div class="painel-cab"><h2>Resposta · cenário {{ r.cenario_rotulo }}</h2>
+    <span class="mudo pequeno">{% if r.premissas_cenario.conservador %}custos +{{ sim.conservador_custos_pct|num:0 }}%, vendas −{{ sim.conservador_receitas_pct|num:0 }}%, produção {{ sim.conservador_atraso_anos }} ano(s) depois{% else %}valores como cadastrados abaixo{% endif %}</span></div>
+  <div class="painel-corpo">
+    <div class="kpis">
+      <div class="kpi"><div class="kpi-rotulo">Investimento inicial (ano 0)</div><div class="kpi-valor">{{ i.investimento_inicial|brl_curto }}</div><div class="kpi-nota">{{ i.investimento_inicial_ha|brl }} por ha</div></div>
+      <div class="kpi"><div class="kpi-rotulo">Manutenção média por ano (dinheiro)</div><div class="kpi-valor">{{ i.manutencao_media_ano|brl_curto }}</div><div class="kpi-nota">anos 1 a {{ sim.horizonte_anos }}{% if r.totais.nao_monetario %} · mais o trabalho da família{% endif %}</div></div>
+      <div class="kpi"><div class="kpi-rotulo">Receita bruta em {{ sim.horizonte_anos }} anos</div><div class="kpi-valor">{{ r.totais.receita|brl_curto }}</div><div class="kpi-nota">venda de produtos</div></div>
+      <div class="kpi"><div class="kpi-rotulo">Resultado operacional acumulado</div><div class="kpi-valor {% if i.acum_operacional_final < 0 %}negativo{% else %}positivo{% endif %}">{{ i.acum_operacional_final|brl_curto }}</div><div class="kpi-nota">receita − custos, sem apoios</div></div>
+      <div class="kpi"><div class="kpi-rotulo">Retorno do investimento</div><div class="kpi-valor {% if i.ano_retorno is None %}negativo{% endif %}" style="font-size:18px">{% if i.ano_retorno is not None %}no ano {{ i.ano_retorno }}{% else %}não ocorre em {{ sim.horizonte_anos }} anos{% endif %}</div><div class="kpi-nota">só com a venda de produtos</div></div>
+    </div>
+    <p class="mudo pequeno" style="margin:10px 0 0">Outro cenário ({{ grafico.nome_outro|lower }}): resultado acumulado <strong class="{% if outro.indicadores.acum_operacional_final < 0 %}negativo{% endif %}">{{ outro.indicadores.acum_operacional_final|brl }}</strong>, retorno {% if outro.indicadores.ano_retorno is not None %}no ano {{ outro.indicadores.ano_retorno }}{% else %}não ocorre no horizonte{% endif %}.
+      Trabalho da família e bens próprios somam <strong>{{ r.totais.nao_monetario|brl }}</strong> e ficaram fora do caixa.</p>
+    {% for tom, texto in r.avisos %}<div class="aviso aviso-{% if tom == 'perigo' %}perigo{% elif tom == 'atencao' %}atencao{% else %}neutro{% endif %} mt" style="margin-top:8px">{% icone 'info' %}<p>{{ texto }}</p></div>{% endfor %}
+  </div>
+</div>
+
+<div class="painel">
+  <div class="painel-cab"><h2>Evolução ano a ano</h2><span class="mudo">barras: custos e receita líquida · linhas: resultado acumulado</span></div>
+  <div class="painel-corpo"><div class="grafico alto"><canvas id="g-fluxo"></canvas></div></div>
+</div>
+
+<div class="painel" id="itens">
+  <div class="painel-cab"><h2>Custos do plano</h2><a class="btn btn-p btn-primario nao-imprimir" href="{% url 'simulador:custo_novo' sim.pk %}">{% icone 'mais' %}Adicionar custo</a></div>
+  <div class="tabela-wrap"><table class="tabela compacta">
+    <thead><tr><th>Item</th><th class="direita">Qtd.</th><th>Unid.</th><th class="direita">Preço un.</th><th>Período</th><th class="direita">Por ano</th><th class="direita">Total</th><th>Natureza</th><th>Origem</th><th></th></tr></thead>
+    <tbody>
+      {% for c in itens_custo %}
+      <tr {% if c.natureza != 'DESEMBOLSO' %}class="subtle"{% endif %}>
+        <td class="principal-cel">{{ c.descricao }}<small>{{ c.get_categoria_display }}</small></td>
+        <td class="direita num">{{ c.quantidade|num:2 }}</td><td>{{ c.unidade }}</td><td class="direita num">{{ c.preco_unitario|brl }}</td>
+        <td class="num">{% if c.ano_inicio == c.ano_fim %}ano {{ c.ano_inicio }}{% else %}anos {{ c.ano_inicio }}–{{ c.ano_fim }}{% endif %}</td>
+        <td class="direita num">{{ c.valor_por_ano|brl }}</td><td class="direita num">{{ c.total|brl }}</td>
+        <td class="pequeno">{% if c.natureza == 'DESEMBOLSO' %}Dinheiro{% elif c.natureza == 'TRABALHO_FAMILIAR' %}Trabalho da família{% else %}Bens próprios{% endif %}</td>
+        <td><span class="tag-fonte tag-{{ c.fonte }}">{{ c.get_fonte_display|truncatechars:22 }}</span></td>
+        <td><a class="btn btn-p nao-imprimir" href="{% url 'simulador:custo_editar' sim.pk c.pk %}" aria-label="Editar">{% icone 'editar' %}</a></td>
+      </tr>
+      {% empty %}<tr><td colspan="10" class="mudo">Nenhum custo cadastrado.</td></tr>{% endfor %}
+    </tbody>
+    <tfoot>
+      <tr><td colspan="6">Total em dinheiro no horizonte (cenário exibido)</td><td class="direita num">{{ r.totais.custos|brl }}{% if r.premissas_cenario.conservador %}*{% endif %}</td><td colspan="3" class="pequeno">{{ i.custo_total_ha|brl }} por ha</td></tr>
+      <tr><td colspan="6">Trabalho da família e bens (fora do caixa)</td><td class="direita num">{{ r.totais.nao_monetario|brl }}</td><td colspan="3"></td></tr>
+    </tfoot>
+  </table></div>
+  {% if r.premissas_cenario.conservador %}<p class="mudo pequeno" style="padding:0 14px 10px;margin:0">* No cenário conservador os totais já incluem o aumento de {{ sim.conservador_custos_pct|num:0 }}% sobre os preços cadastrados.</p>{% endif %}
+  {% if r.custos_por_categoria %}<div class="painel-corpo" style="border-top:1px solid var(--borda)"><div class="etiquetas">{% for c in r.custos_por_categoria %}<span class="selo selo-neutro">{{ c.categoria }}: {{ c.valor|brl_curto }}</span>{% endfor %}</div></div>{% endif %}
+</div>
+
+<div class="painel">
+  <div class="painel-cab"><h2>Receitas produtivas</h2><a class="btn btn-p btn-primario nao-imprimir" href="{% url 'simulador:receita_nova' sim.pk %}">{% icone 'mais' %}Adicionar receita</a></div>
+  <div class="tabela-wrap"><table class="tabela compacta">
+    <thead><tr><th>Produto</th><th>Primeira venda</th><th>Produção plena</th><th class="direita">Qtd./ano (plena)</th><th class="direita">Preço</th><th class="direita">Custo colheita e venda</th><th class="direita">Resultado no horizonte</th><th>Origem</th><th></th></tr></thead>
+    <tbody>
+      {% for rec in itens_receita %}
+      <tr>
+        <td class="principal-cel">{{ rec.produto }}<small>{% if rec.nativa %}espécie nativa{% else %}cultura de consórcio (não nativa){% endif %}{% if rec.ano_fim is not None %} · até o ano {{ rec.ano_fim }}{% endif %}</small></td>
+        <td class="num">ano {{ rec.ano_inicio }}</td><td class="num">ano {{ rec.ano_plena }}</td>
+        <td class="direita num">{{ rec.quantidade_plena|num }} {{ rec.unidade }}</td>
+        <td class="direita num">{{ rec.preco_unitario|brl }}/{{ rec.unidade }}</td><td class="direita num">{{ rec.custo_unitario|brl }}/{{ rec.unidade }}</td>
+        <td class="direita num">{% for p in r.receitas_por_produto %}{% if p.produto == rec.produto %}{% if p.fora_horizonte %}<span class="negativo">fora do horizonte</span>{% else %}{{ p.resultado|brl }}{% endif %}{% endif %}{% endfor %}</td>
+        <td><span class="tag-fonte tag-{{ rec.fonte }}">{{ rec.get_fonte_display|truncatechars:22 }}</span></td>
+        <td><a class="btn btn-p nao-imprimir" href="{% url 'simulador:receita_editar' sim.pk rec.pk %}" aria-label="Editar">{% icone 'editar' %}</a></td>
+      </tr>
+      {% empty %}<tr><td colspan="9" class="mudo">Nenhuma receita produtiva cadastrada.</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+  <div class="painel-corpo" style="border-top:1px solid var(--borda)"><p class="mudo pequeno" style="margin:0">Entre a primeira venda e a produção plena, a quantidade cresce em linha reta. A renda da atividade atual da família ({{ sim.atividade_atual|lower }}) não entra aqui. Crédito de carbono também não.</p></div>
+</div>
+
+<div class="painel">
+  <div class="painel-cab"><h2>Fluxo de caixa da recuperação</h2><span class="mudo">sem apoios nem empréstimos</span></div>
+  <div class="tabela-wrap"><table class="tabela compacta">
+    <thead><tr><th>Ano</th><th class="direita">Custos (dinheiro)</th><th class="direita">Receita bruta</th><th class="direita">Custo colheita/venda</th><th class="direita">Resultado do ano</th><th class="direita">Acumulado</th><th class="direita">Trabalho familiar</th></tr></thead>
+    <tbody>{% for l in r.linhas %}
+      <tr><td class="num">{{ l.ano }}</td><td class="direita num">{{ l.custos|brl }}</td><td class="direita num">{{ l.receita|brl }}</td><td class="direita num">{{ l.custo_venda|brl }}</td>
+      <td class="direita num {% if l.operacional < 0 %}negativo{% endif %}">{{ l.operacional|brl }}</td><td class="direita num {% if l.acum_operacional < 0 %}negativo{% else %}positivo{% endif %}">{{ l.acum_operacional|brl }}</td><td class="direita num mudo">{{ l.nao_monetario|brl }}</td></tr>
+    {% endfor %}</tbody>
+    <tfoot><tr><td>Total</td><td class="direita num">{{ r.totais.custos|brl }}</td><td class="direita num">{{ r.totais.receita|brl }}</td><td class="direita num">{{ r.totais.custo_venda|brl }}</td><td class="direita num">{{ r.totais.operacional|brl }}</td><td></td><td class="direita num">{{ r.totais.nao_monetario|brl }}</td></tr></tfoot>
+  </table></div>
+</div>
+
+<div class="nav-etapas">
+  <a class="btn" href="{% url 'simulador:plano' sim.pk %}">← Plano</a>
+  <a class="btn btn-primario" href="{% url 'simulador:financiar' sim.pk %}">Como financiar {% icone 'seta' %}</a>
+</div>
+{% endwith %}
+{{ grafico|json_script:"dados-fluxo" }}
+{% endblock %}
+{% block scripts %}
+<script>
+(function () {
+  const g = RestauraGrafico.dados("dados-fluxo");
+  const P = RestauraGrafico.PALETA;
+  RestauraGrafico.criar("g-fluxo", {
+    data: { labels: g.anos, datasets: [
+      { type: "bar", label: "Custos do ano", data: g.custos, backgroundColor: "#c69b5b", order: 3 },
+      { type: "bar", label: "Receita líquida do ano", data: g.receita, backgroundColor: P[1], order: 2 },
+      { type: "line", label: "Acumulado (cenário exibido)", data: g.acum_operacional, borderColor: P[0], backgroundColor: P[0], order: 1 },
+      { type: "line", label: "Acumulado (" + g.nome_outro.toLowerCase() + ")", data: g.acum_outro, borderColor: "#68756e", borderDash: [5, 4], backgroundColor: "#68756e", pointRadius: 0, order: 0 },
+    ] },
+    options: { plugins: { tooltip: { callbacks: { label: (c) => c.dataset.label + ": " + RestauraGrafico.brl(c.raw) } } },
+      scales: { y: { ticks: { callback: (v) => RestauraGrafico.brl(v) } } } },
+  });
+})();
+</script>
+{% endblock %}

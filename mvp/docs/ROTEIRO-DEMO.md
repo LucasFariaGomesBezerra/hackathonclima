@@ -1,33 +1,32 @@
-# Roteiro de demonstração (cerca de 6 minutos)
+# Roteiro de demonstração para a banca (cerca de 5 minutos)
+
+Pergunta que o MVP responde: **“Quanto preciso investir para recuperar esta área, quais receitas produtivas posso estimar, quanto falta financiar e qual é o próximo passo?”**
 
 Antes de começar: `python manage.py carregar_demo` (zera a base) e `python manage.py runserver`.
-Deixe duas janelas abertas: uma normal (admin) e uma anônima (investidor). Os mapas de fundo precisam de internet; o resto funciona offline.
+Entre como **Ana Ribeiro** (`admin`, senha `restaura2026`). Os dois casos são fictícios e aparecem com o selo DEMONSTRAÇÃO.
 
-| # | Perfil | Onde clicar | O que dizer |
+## Caso 1 · Sítio Vereda Nova (viável, com ajuda para começar)
+
+| # | Tela | O que mostrar | O que dizer |
 |---|---|---|---|
-| 1 | — | Tela de login → **Ana Ribeiro** | "Quatro perfis, cada um vê só o que lhe cabe. Tudo marcado como DEMONSTRAÇÃO é fictício." |
-| 2 | Admin | **Painel** | "6 propriedades em 6 municípios de MT, R$ 430 mil captados, R$ 275 mil aplicados. Carbono estimado separado de créditos emitidos, que são zero, porque nada foi verificado ainda." Mostre o gráfico de etapas de certificação. |
-| 3 | Admin | **Propriedades → Sítio Vereda Nova → aba Mapa** | "100 ha, 30 destinados à restauração. Polígono e zonas de uso do solo sobre imagem de satélite." Ligue e desligue as camadas. |
-| 4 | Admin | Aba **Diagnóstico ambiental** | Degradação alta, histórico de fogo, recomendação de SAF com baru, pequi e jatobá. |
-| 5 | Admin | Aba **Monitoramento** | Série de NDVI subindo, com a queda da seca. "NDVI não é carbono." Mostre o alerta de queda de NDVI e **Comparar outras datas**. |
-| 6 | Admin | Aba **Carbono** | Os quatro quadros: só ESTIMADO tem valor. A estimativa é *parcial* porque o pequi não tem densidade cadastrada: o sistema não inventa coeficiente. Abra o **Relatório preliminar** (PDF). |
-| 7 | Admin | **Projetos de restauração → Recuperação de Capões e Matas Ciliares do Pantanal** | Projeto buscando apoio. |
-| 8 | Admin | (mesma página) | "Precisa de R$ 260 mil, captado R$ 0." Mostre o plano de aplicação. |
-| 9 | — | Janela anônima → login **Carla Menezes** (investidor) | Painel do investidor: "Seu apoio". Menu reduzido, sem dados pessoais. |
-| 10 | Investidor | **Oportunidades → Pantanal → Registrar aporte** | Valor R$ 80.000, finalidade "Aquisição de mudas", marque a confirmação. Destaque o aviso: registro de apoio, sem captação pública nem promessa de retorno. |
-| 11 | Admin | Volte à janela do admin e atualize o **Painel** | Captado foi para R$ 510 mil, o gráfico de investimentos subiu e chegou uma notificação no sino. Em **Transparência financeira**, o aporte aparece rastreado. |
-| 12 | Admin | **Certificação → Carbono Corredor Verde** | Etapa 3 de 11. Em "Para avançar", os requisitos pendentes em vermelho: checklist, contrato da Bom Jardim, consentimento, validadora. Clique em **Avançar etapa** e mostre o bloqueio. Abas **Checklist** e **Direitos**. "A plataforma não certifica: organiza a evidência para a validadora independente." |
+| 1 | **Minhas simulações** → *Sítio Vereda Nova* → etapa **1 · Minha área** | Os poucos campos: 5 de 100 ha, pastagem degradada, gado de leite, água e mão de obra da família | "Sem CPF, sem documento, sem desenhar mapa. Se ele não souber o bioma, marca ‘não sei’ e o sistema avisa em vez de adivinhar." |
+| 2 | **2 · Plano** | Dois modelos lado a lado: SAF de frutíferas do Cerrado × regeneração natural assistida. Espécies com "ocorre no bioma?" e o selo "pendente de validação". | "Plano preliminar, não diagnóstico. O SAF custa mais e rende mais; a regeneração quase não gera renda. Áreas de APP e RL dependem de avaliação técnica." |
+| 3 | **3 · Custos e receitas** | R$ 28,8 mil no ano 0 (R$ 5,8 mil/ha). O gráfico mostra a mandioca nos anos 1 e 2, nada nos anos 3 a 5 e o baru a partir do ano 6. O resultado acumulado vira positivo no ano 8. | "A árvore não produz no primeiro ano. O trabalho da família aparece à parte e não entra no caixa." Troque para **Conservador** e clique em Recalcular: o retorno vai para o ano 11. "As premissas estão aqui, visíveis e editáveis." |
+| 4 | **4 · Como financiar** | Família R$ 12 mil (parte vem do leite, sinalizada), apoio confirmado R$ 10 mil, **faltam R$ 12,8 mil no ano 0**. O crédito na cooperativa está "pretendido", com condições hipotéticas, fora do caixa. | "Dinheiro pretendido não é dinheiro disponível. Empréstimo e doação cobrem a falta de caixa, mas não tornam o projeto rentável." Mostre o Floresta+ verificado e explique que ele paga **conservação**, não recuperação, e que as inscrições estão encerradas. |
+| 5 | **5 · Resumo** | Parágrafo com a resposta, incertezas e 3 próximos passos com responsável e prazo. Clique em **PDF**. | "O produtor sai daqui com um documento para levar à cooperativa e à assistência técnica." |
 
-## Extras, se houver tempo
+## Caso 2 · Lote 14 · Gleba Serra Azul (desfavorável)
 
-- Login como **José (agricultor)**: ele vê só o próprio sítio, o apoio recebido e o seu carbono estimado. Pode registrar uma atividade.
-- Login como **Marina (técnica)**: abre o alerta de queda do NDVI e registra o tratamento ("Vistoria agendada").
-- **Integrações e dados**: o que é real, o que depende de credencial e o que é demonstrativo.
-- **Relatórios PDF**: prestação de contas do Corredor Verde, com o selo de dados demonstrativos em todas as páginas.
+Abra o **Resumo** do segundo caso: SAF de cacau em 8 ha de solo exposto, sem água e sem mão de obra da família, horizonte de 8 anos.
+- Investimento inicial de R$ 94 mil e **faltam R$ 100 mil**, com só R$ 3 mil confirmados.
+- No cenário de referência, o investimento só se paga no último ano. **No conservador, não se paga.**
+- A castanha só produz depois do horizonte. O empréstimo "sem proposta" não gera parcela, porque faltam as condições.
 
-## Perguntas prováveis
+O que dizer: *"A plataforma também mostra quando a proposta precisa mudar: área menor, água garantida, outro modelo ou apoio não reembolsável antes de qualquer crédito."*
 
-- *Os dados de satélite são reais?* O mapa de fundo é real. As leituras NDVI da base são demonstrativas e marcadas assim. A consulta
-  ao Sentinel-2 está implementada e liga com a credencial do Copernicus.
-- *Vocês emitem crédito?* Não. Só registramos emissões feitas no registro oficial, com o extrato anexado e depois de verificação aprovada.
-- *E se a estimativa estiver errada?* Ela é preliminar, mostra a metodologia, as referências e a memória de cálculo, e nunca é vendida.
+## Se perguntarem
+
+- **Carbono?** Não entra no resultado. É uma possibilidade futura, que depende de elegibilidade, metodologia, validação, verificação, emissão e venda, sem garantia.
+- **Satélite e IA?** Não estão ativos no MVP. O acompanhamento é feito por etapas realizadas e registros de campo. A integração com o Sentinel-2 fica como evolução.
+- **De onde vêm os números?** São premissas demonstrativas, todas marcadas. A tela **Premissas e espécies** mostra a base, e cada valor pode ser trocado por orçamento local.
+- **E o resto do sistema?** Certificação, mercado de carbono, inventários e mapas estão preservados em **Módulos técnicos (fora do MVP)**, fora do percurso principal.

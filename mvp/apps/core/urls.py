@@ -6,6 +6,7 @@ app_name = "core"
 
 urlpatterns = [
     path("", views.inicio, name="inicio"),
+    path("painel-tecnico/", views.painel_tecnico, name="painel_tecnico"),
     path("entrar/", views.Login.as_view(), name="login"),
     path("sair/", views.Logout.as_view(), name="logout"),
     path("notificacoes/<int:pk>/", views.notificacao, name="notificacao"),
