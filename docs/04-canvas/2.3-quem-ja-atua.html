@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>2.3 · Quem já atua nesse contexto</title>
+<style>
+  @page { size: A4; margin: 14mm 14mm 16mm 14mm; }
+  :root{
+    --verde:#04402c; --verde2:#0d5a3f; --lima:#d4fc8c; --lima2:#eefbd9;
+    --lilas:#c9a7f5; --lilas2:#f1e8fd; --laranja:#f58a3c; --laranja2:#fdebdc;
+    --texto:#1d2a24; --cinza:#5d6b64; --linha:#d7e2dc;
+  }
+  *{box-sizing:border-box}
+  body{font-family:"Segoe UI",Arial,sans-serif;color:var(--texto);font-size:10.5pt;line-height:1.45;margin:0;background:#fff}
+  h1,h2,h3{color:var(--verde);margin:0}
+  h1{font-size:25pt;line-height:1.1}
+  h2{font-size:15pt;margin:0 0 8px;padding-bottom:4px;border-bottom:3px solid var(--lima)}
+  h3{font-size:11.5pt}
+  p{margin:0 0 6px}
+  .quebra{break-before:page}
+  h2,h3,.cat{break-after:avoid}
+  table,.postit,.caixa,.grid2,.fluxo,.trava{break-inside:avoid}
+  tr{break-inside:avoid}
+  .kicker{font-size:8.5pt;letter-spacing:.14em;text-transform:uppercase;color:#4b1f8c;font-weight:700}
+
+  /* capa */
+  .capa{background:var(--verde);color:#fff;border-radius:14px;padding:26px 26px 22px;margin-bottom:14px}
+  .capa h1{color:var(--lima)}
+  .capa .kicker{color:var(--lilas)}
+  .capa p{color:#e4efe9;font-size:11pt}
+  .pergunta{background:var(--lima);color:var(--verde);border-radius:10px;padding:10px 14px;font-weight:700;font-size:12pt;margin-top:12px}
+
+  .caixa{border:1px solid var(--linha);border-radius:10px;padding:10px 12px;margin-bottom:10px;background:#fbfdfc}
+  .caixa.lima{background:var(--lima2);border-color:#c6e9a0}
+  .caixa.lilas{background:var(--lilas2);border-color:#dcc7f7}
+  .caixa.laranja{background:var(--laranja2);border-color:#f6c8a4}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+
+  .selo{display:inline-block;font-size:7.5pt;font-weight:700;border-radius:20px;padding:1px 8px;vertical-align:middle;white-space:nowrap}
+  .s-ev{background:var(--lima);color:var(--verde)}
+  .s-eq{background:var(--lilas2);color:#4b1f8c;border:1px solid #dcc7f7}
+  .s-cf{background:var(--laranja2);color:#8a3d06;border:1px solid #f6c8a4}
+
+  /* fluxo do dinheiro */
+  .fluxo{display:flex;align-items:stretch;gap:0;margin:8px 0 6px}
+  .etapa{flex:1;border-radius:10px;padding:9px 10px;font-size:9pt}
+  .etapa b{display:block;font-size:9.5pt;margin-bottom:3px}
+  .seta{display:flex;align-items:center;justify-content:center;width:18px;color:var(--verde);font-weight:900;font-size:14pt}
+  .e1{background:var(--verde);color:#fff}.e1 b{color:var(--lima)}
+  .e2{background:var(--verde2);color:#fff}.e2 b{color:var(--lima)}
+  .e3{background:var(--lilas2);border:1px solid #dcc7f7}
+  .e4{background:var(--lima)}
+  .trava{border:2px dashed var(--laranja);border-radius:10px;padding:7px 10px;font-size:9.5pt;background:#fff8f2;margin-top:6px}
+
+  /* fichas */
+  .cat{margin:12px 0 6px;display:flex;align-items:center;gap:8px}
+  .cat .num{background:var(--verde);color:var(--lima);border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:10pt;flex:none}
+  .cat h3{font-size:12.5pt}
+  .ficha{border:1px solid var(--linha);border-left:5px solid var(--verde);border-radius:8px;padding:8px 11px;margin-bottom:8px;break-inside:avoid;background:#fff}
+  .ficha .topo{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:3px}
+  .ficha .nome{font-weight:800;color:var(--verde);font-size:10.8pt}
+  .ficha .tipo{font-size:8.5pt;color:var(--cinza)}
+  .ficha dl{display:grid;grid-template-columns:92px 1fr;gap:2px 8px;margin:0;font-size:9.5pt}
+  .ficha dt{font-weight:700;color:var(--cinza)}
+  .ficha dd{margin:0}
+  .ficha dt.t{color:#a14b0c}
+  .ficha dt.c{color:#4b1f8c}
+
+  table{width:100%;border-collapse:collapse;font-size:9.5pt;margin:6px 0 10px}
+  th{background:var(--verde);color:#fff;text-align:left;padding:6px 8px;font-weight:600}
+  td{padding:6px 8px;border-bottom:1px solid var(--linha);vertical-align:top}
+  tr:nth-child(even) td{background:#f4f8f6}
+
+  .postit{background:#fff27a;border-radius:4px;padding:14px 16px;box-shadow:0 2px 0 #e0cf45;font-size:11.5pt;line-height:1.5;color:#2b2b14;transform:rotate(-.6deg);margin:8px 4px 12px}
+  .postit b{color:#2b2b14}
+  ul{margin:4px 0 6px 18px;padding:0}
+  li{margin-bottom:3px}
+  .fontes li{font-size:9pt}
+  .fontes a{color:var(--verde2);word-break:break-all}
+  .rodape{font-size:8pt;color:var(--cinza);margin-top:8px}
+</style>
+</head>
+<body>
+
+<!-- ============ PÁGINA 1 ============ -->
+<section>
+  <div class="capa">
+    <div class="kicker">Hackathon de Clima Cuiabá 2026 · Desafio 03 · Finanças verdes</div>
+    <h1>Quem já atua nesse contexto?</h1>
+    <p style="margin-top:8px">Material de apoio para a pergunta <b>2.3</b> do canvas "Problema, Comunidade e Proposta de Valor".
+    Ele mostra <b>quem são</b> os atores do financiamento da restauração em Mato Grosso, <b>como cada um atua</b>,
+    <b>onde o recurso trava</b> para o pequeno e médio produtor e <b>como nossa solução pode se conectar</b> a eles.</p>
+    <div class="pergunta">Pergunta norteadora: como transformar pequenos projetos de recuperação em ativos que bancos e investidores consigam financiar?</div>
+  </div>
+
+  <h2>Como ler este documento</h2>
+  <div class="grid3" style="margin-bottom:10px">
+    <div class="caixa"><span class="selo s-ev">EVENTO</span><p style="margin-top:4px;font-size:9pt">Informação que está nos materiais oficiais do hackathon (manual e apresentação dos desafios).</p></div>
+    <div class="caixa"><span class="selo s-eq">PESQUISA DA EQUIPE</span><p style="margin-top:4px;font-size:9pt">Vem da compilação de pesquisa que fizemos antes (PDF em <i>docs/03-pesquisa-equipe</i>).</p></div>
+    <div class="caixa"><span class="selo s-cf">CONFERIR</span><p style="margin-top:4px;font-size:9pt">Conhecimento geral do setor. É coerente, mas confira no site oficial antes de citar no pitch.</p></div>
+  </div>
+
+  <h2>O caminho do dinheiro, em uma figura</h2>
+  <p>Para o recurso virar árvore plantada, ele passa por quatro "estações". Cada ator deste documento ocupa uma delas.</p>
+  <div class="fluxo">
+    <div class="etapa e1"><b>1 · De onde vem</b>Fundos públicos, doações, empresas, investidores de impacto, mercado de carbono</div>
+    <div class="seta">›</div>
+    <div class="etapa e2"><b>2 · Quem opera</b>BNDES, FUNBIO, bancos e cooperativas de crédito que repassam o recurso</div>
+    <div class="seta">›</div>
+    <div class="etapa e3"><b>3 · Quem prepara o projeto</b>Técnicos, Empaer, consultorias, ONGs, regularização ambiental na SEMA-MT</div>
+    <div class="seta">›</div>
+    <div class="etapa e4"><b>4 · Quem executa</b>Pequeno e médio produtor, associações, cooperativas, coletores e viveiros</div>
+  </div>
+  <div class="trava"><b>Onde trava:</b> entre a estação 2 e a 4. O dinheiro existe, mas o produtor pequeno não chega com um
+  projeto que o banco consiga aprovar. Faltam diagnóstico padronizado, garantias, histórico e escala. <span class="selo s-ev">EVENTO</span></div>
+
+  <div class="caixa laranja" style="margin-top:10px">
+    <h3>O número que resume o problema</h3>
+    <p style="margin-top:4px"><b style="font-size:16pt;color:#8a3d06">76%</b> dos <b>R$ 27,5 bilhões</b> do Fundo Clima destinados a empréstimos em 2026 ainda estavam <b>sem aprovação em agosto</b>.
+    Fonte: BNDES e Instituto Talanoa, ago/2026. <span class="selo s-ev">EVENTO</span></p>
+    <p><b>Leitura para a equipe:</b> não falta dinheiro, faltam <b>projetos prontos para receber dinheiro</b>. É nesse espaço que nossa solução entra.</p>
+  </div>
+
+  <h2 class="quebra">Os seis grupos de atores</h2>
+  <table>
+    <tr><th style="width:26%">Grupo</th><th>Quem</th><th style="width:30%">Papel em uma frase</th></tr>
+    <tr><td><b>1 · Financiadores</b></td><td>BNDES (Fundo Clima, Fundo Amazônia, Floresta Viva), FUNBIO</td><td>Têm e distribuem o recurso</td></tr>
+    <tr><td><b>2 · Crédito rural</b></td><td>Pronaf, RenovAgro, FCO; Banco do Brasil, Sicredi, Sicoob, Cresol</td><td>Emprestam ao produtor</td></tr>
+    <tr><td><b>3 · Poder público</b></td><td>SEMA-MT, Empaer-MT, Embrapa, Conab, Governo de MT</td><td>Regulam, orientam e dão base técnica</td></tr>
+    <tr><td><b>4 · ONGs e pesquisa</b></td><td>ICV, WRI Brasil, Imaflora, Rede de Sementes do Xingu, Instituto Talanoa</td><td>Testam modelos, geram dados e organizam comunidades</td></tr>
+    <tr><td><b>5 · Mercado</b></td><td>Técnicos e consultorias, viveiros, desenvolvedores e certificadoras de carbono</td><td>Prestam serviço e vendem insumos</td></tr>
+    <tr><td><b>6 · Ecossistema de inovação</b></td><td>Hub de Inovação Climática, P4F/Palladium</td><td>Aceleram negócios e conectam a investidores</td></tr>
+  </table>
+</section>
+
+<!-- ============ PÁGINA 2 ============ -->
+<section>
+  <h2 class="quebra">Ficha de cada ator</h2>
+  <p style="font-size:9.5pt;color:var(--cinza)">Cada ficha responde a três perguntas: <b>como atua</b>, <b style="color:#a14b0c">onde trava</b> para o pequeno produtor e
+  <b style="color:#4b1f8c">como nos conectamos</b>.</p>
+
+  <div class="cat"><div class="num">1</div><h3>Financiadores: quem tem o dinheiro</h3></div>
+
+  <div class="ficha">
+    <div class="topo"><span class="nome">BNDES · Fundo Clima</span><span class="tipo">Banco público federal · empréstimo (reembolsável) <span class="selo s-ev">EVENTO</span> <span class="selo s-cf">CONFERIR</span></span></div>
+    <dl>
+      <dt>Como atua</dt><dd>O BNDES opera a parte de empréstimos do Fundo Nacional sobre Mudança do Clima, ligado ao Ministério do Meio Ambiente. Há linhas para florestas nativas e recuperação de vegetação. Boa parte chega ao produtor por <b>bancos repassadores</b>, não direto do BNDES.</dd>
+      <dt class="t">Onde trava</dt><dd>Em agosto de 2026, 76% do valor para empréstimos ainda estava sem aprovação. O banco repassador só aprova projeto com risco claro e garantias.</dd>
+      <dt class="c">Conexão</dt><dd>Entregar ao repassador um <b>projeto padronizado e "pronto para crédito"</b>, o que reduz o custo de análise.</dd>
+    </dl>
+  </div>
+
+  <div class="ficha">
+    <div class="topo"><span class="nome">BNDES · Floresta Viva</span><span class="tipo">Doação (não reembolsável) · matchfunding <span class="selo s-ev">EVENTO</span></span></div>
+    <dl>
+      <dt>Como atua</dt><dd>Cada real de uma empresa parceira é igualado pelo BNDES. O <b>FUNBIO</b> lança o edital e repassa o recurso a quem executa a restauração com espécies nativas.</dd>
+      <dt class="t">Onde trava</dt><dd>Quem recebe são organizações (ONGs, associações, cooperativas) com capacidade de gestão. O produtor isolado não concorre sozinho. <span class="selo s-cf">CONFERIR</span></dd>
+      <dt class="c">Conexão</dt><dd><b>Agrupar produtores</b> em uma proposta coletiva com dados padronizados para concorrer aos editais.</dd>
+    </dl>
+  </div>
+
+  <div class="ficha">
+    <div class="topo"><span class="nome">BNDES · Fundo Amazônia</span><span class="tipo">Doação (não reembolsável) <span class="selo s-cf">CONFERIR</span></span></div>
+    <dl>
+      <dt>Como atua</dt><dd>Apoia projetos de conservação e restauração na <b>Amazônia Legal</b>, onde fica parte de Mato Grosso. Funciona por chamadas públicas e parceiros que repassam o recurso a projetos locais.</dd>
+      <dt class="t">Onde trava</dt><dd>Exige proponente institucional e só cobre o bioma Amazônia. O Cerrado e o Pantanal de MT ficam fora.</dd>
+      <dt class="c">Conexão</dt><dd>Nosso diagnóstico indica <b>quais fontes valem para cada propriedade</b>, conforme bioma e perfil.</dd>
+    </dl>
+  </div>
+
+  <div class="ficha">
+    <div class="topo"><span class="nome">FUNBIO</span><span class="tipo">Fundo Brasileiro para a Biodiversidade · organização privada sem fins lucrativos <span class="selo s-ev">EVENTO</span></span></div>
+    <dl>
+      <dt>Como atua</dt><dd>Gere recursos de vários doadores, lança editais, contrata executores e presta contas. É o gestor dos editais do Floresta Viva.</dd>
+      <dt class="t">Onde trava</dt><dd>Editais têm exigências de documentação, governança e prestação de contas difíceis para pequenos.</dd>
+      <dt class="c">Conexão</dt><dd>Gerar automaticamente a <b>documentação e os indicadores</b> que os editais pedem.</dd>
+    </dl>
+  </div>
+
+  <div class="cat"><div class="num">2</div><h3>Crédito rural: quem empresta ao produtor</h3></div>
+
+  <div class="ficha">
+    <div class="topo"><span class="nome">Pronaf (Floresta, Bioeconomia e outras linhas)</span><span class="tipo">Crédito para agricultura familiar · juros baixos <span class="selo s-cf">CONFERIR</span></span></div>
+    <dl>
+      <dt>Como atua</dt><dd>Linhas do Plano Safra para o agricultor familiar investir em sistemas agroflorestais, recomposição florestal e produtos da sociobiodiversidade. Exige o <b>CAF</b> (cadastro que substituiu a DAP) e um projeto técnico.</dd>
+      <dt class="t">Onde trava</dt><dd>O projeto técnico depende de assistência técnica, que é escassa. O retorno da restauração é lento e o banco prefere financiar custeio tradicional.</dd>
+      <dt class="c">Conexão</dt><dd>Gerar o <b>esboço do projeto técnico</b> (área, espécies, custo, cronograma, receita esperada) para o técnico só revisar.</dd>
+    </dl>
+  </div>
+
+  <div class="ficha">
+    <div class="topo"><span class="nome">RenovAgro (antigo Programa ABC / ABC+)</span><span class="tipo">Crédito para agricultura de baixo carbono · médio e grande produtor <span class="selo s-cf">CONFERIR</span></span></div>
+    <dl>
+      <dt>Como atua</dt><dd>Linha do Plano Safra para recuperar pastagens degradadas, implantar sistemas integrados e agroflorestais e fazer a <b>adequação ambiental</b> (recompor APP e Reserva Legal).</dd>
+      <dt class="t">Onde trava</dt><dd>Prazo de retorno longo, exigência de garantias e de projeto detalhado. Pouco conhecido pelo médio produtor.</dd>
+      <dt class="c">Conexão</dt><dd>Mostrar ao produtor que a restauração pode ser financiada e com que <b>fluxo de caixa</b>.</dd>
+    </dl>
+  </div>
+</section>
+
+<!-- ============ PÁGINA 3 ============ -->
+<section>
+  <div class="ficha">
+    <div class="topo"><span class="nome">FCO Rural (Fundo Constitucional do Centro-Oeste)</span><span class="tipo">Fundo regional · operado pelo Banco do Brasil <span class="selo s-cf">CONFERIR</span></span></div>
+    <dl>
+      <dt>Como atua</dt><dd>Crédito com condições favorecidas para produtores do Centro-Oeste, inclusive MT, com finalidades que incluem conservação e recuperação ambiental.</dd>
+      <dt class="t">Onde trava</dt><dd>Mesmas exigências do crédito bancário: cadastro, garantias e projeto.</dd>
+      <dt class="c">Conexão</dt><dd>Mais uma fonte a mapear no <b>"cardápio de financiamento"</b> da propriedade.</dd>
+    </dl>
+  </div>
+
+  <div class="ficha">
+    <div class="topo"><span class="nome">Bancos e cooperativas de crédito em MT</span><span class="tipo">Banco do Brasil, Sicredi, Sicoob, Cresol <span class="selo s-cf">CONFERIR</span></span></div>
+    <dl>
+      <dt>Como atua</dt><dd>São a <b>porta de entrada</b> do produtor. Repassam Pronaf, RenovAgro, FCO e Fundo Clima, analisam o risco e exigem CAR regular e ausência de embargo ambiental.</dd>
+      <dt class="t">Onde trava</dt><dd>Analisar um projeto pequeno custa quase o mesmo que um grande, então o tíquete pequeno não compensa. Sem histórico de produção, o risco parece alto.</dd>
+      <dt class="c">Conexão</dt><dd>São um <b>cliente potencial</b>: recebem projetos já qualificados e agrupados em carteira. Hipótese a validar em entrevista.</dd>
+    </dl>
+  </div>
+
+  <div class="cat"><div class="num">3</div><h3>Poder público: quem regula, orienta e pesquisa</h3></div>
+
+  <div class="ficha">
+    <div class="topo"><span class="nome">SEMA-MT (Secretaria de Estado de Meio Ambiente)</span><span class="tipo">Órgão ambiental estadual <span class="selo s-ev">EVENTO</span></span></div>
+    <dl>
+      <dt>Como atua</dt><dd>Analisa o <b>CAR</b> e conduz o <b>PRA</b> (Programa de Regularização Ambiental): recebe o projeto de recomposição, o cronograma e os relatórios de monitoramento.</dd>
+      <dt class="t">Onde trava</dt><dd>Sem regularização ambiental não há crédito. Muitos produtores não sabem o tamanho do passivo nem quanto custa resolvê-lo.</dd>
+      <dt class="c">Conexão</dt><dd>Transformar o passivo do CAR em <b>plano com custo e cronograma</b>, que serve ao PRA e ao banco ao mesmo tempo.</dd>
+    </dl>
+  </div>
+
+  <div class="ficha">
+    <div class="topo"><span class="nome">Empaer-MT</span><span class="tipo">Pesquisa, assistência técnica e extensão rural do estado <span class="selo s-eq">PESQUISA DA EQUIPE</span> <span class="selo s-cf">CONFERIR</span></span></div>
+    <dl>
+      <dt>Como atua</dt><dd>Dá assistência técnica ao pequeno produtor, ajuda a montar projetos de crédito (como Pronaf) e já pesquisou o uso de pequi, jatobá, cagaita, cumbaru e jenipapo na recuperação de áreas.</dd>
+      <dt class="t">Onde trava</dt><dd>Poucos técnicos para muitos produtores. Cada projeto é feito "à mão".</dd>
+      <dt class="c">Conexão</dt><dd>Ferramenta que <b>multiplica o alcance do técnico</b>: ele valida, não começa do zero. Parceiro e usuário em potencial.</dd>
+    </dl>
+  </div>
+
+  <div class="ficha">
+    <div class="topo"><span class="nome">Embrapa</span><span class="tipo">Pesquisa agropecuária federal <span class="selo s-ev">EVENTO</span> <span class="selo s-eq">PESQUISA DA EQUIPE</span></span></div>
+    <dl>
+      <dt>Como atua</dt><dd>Gera a base técnica: o <b>WebAmbiente</b>, simulador gratuito que recomenda estratégias de recomposição e espécies nativas, e estudos de frutificação e produtividade (Embrapa Cerrados; em MT, Embrapa Agrossilvipastoril, em Sinop).</dd>
+      <dt class="t">Onde trava</dt><dd>Recomenda <i>o que plantar</i>, mas não diz <i>quanto custa, quanto rende nem como financiar</i>.</dd>
+      <dt class="c">Conexão</dt><dd>Usar a Embrapa como <b>fonte técnica confiável</b> e acrescentar a camada financeira que falta.</dd>
+    </dl>
+  </div>
+
+  <div class="ficha">
+    <div class="topo"><span class="nome">Conab · PGPM-Bio / Sociobio Mais</span><span class="tipo">Política de preço mínimo da sociobiodiversidade <span class="selo s-eq">PESQUISA DA EQUIPE</span></span></div>
+    <dl>
+      <dt>Como atua</dt><dd>Paga uma subvenção ao extrativista elegível quando ele vende produtos como pequi, baru, macaúba e mangaba abaixo do preço mínimo oficial.</dd>
+      <dt class="t">Onde trava</dt><dd>Não se aplica automaticamente a qualquer produtor ou plantio comercial. Preço mínimo não é preço de mercado.</dd>
+      <dt class="c">Conexão</dt><dd>Usar o preço mínimo como <b>piso de receita</b> no cenário conservador, o que dá mais segurança ao financiador.</dd>
+    </dl>
+  </div>
+
+  <div class="ficha">
+    <div class="topo"><span class="nome">Governo de Mato Grosso</span><span class="tipo">Estratégia PCI (Produzir, Conservar e Incluir) <span class="selo s-ev">EVENTO</span> <span class="selo s-cf">CONFERIR</span></span></div>
+    <dl>
+      <dt>Como atua</dt><dd>Participou da abertura do hackathon. A estratégia estadual PCI tem metas de recuperação de áreas e articula governo, setor produtivo e sociedade civil.</dd>
+      <dt class="t">Onde trava</dt><dd>As metas existem, mas faltam instrumentos que levem o recurso até a ponta.</dd>
+      <dt class="c">Conexão</dt><dd>Nossa solução ajuda a <b>cumprir metas estaduais</b>, um argumento de impacto para o pitch.</dd>
+    </dl>
+  </div>
+</section>
+
+<!-- ============ PÁGINA 4 ============ -->
+<section>
+  <div class="cat"><div class="num">4</div><h3>ONGs, redes e pesquisa: quem testa modelos e organiza o território</h3></div>
+
+  <div class="ficha">
+    <div class="topo"><span class="nome">ICV · Instituto Centro de Vida</span><span class="tipo">ONG sediada em Cuiabá <span class="selo s-ev">EVENTO</span> <span class="selo s-eq">PESQUISA DA EQUIPE</span></span></div>
+    <dl>
+      <dt>Como atua</dt><dd>Monitora o desmatamento e a exploração de madeira (Rede Simex, com Imazon e Imaflora) e apoia a agricultura familiar e a restauração produtiva, por exemplo no <b>Projeto Embaúba</b>, em assentamentos do norte de MT.</dd>
+      <dt class="t">Onde trava</dt><dd>Projetos dependem de doações e têm alcance limitado.</dd>
+      <dt class="c">Conexão</dt><dd>Conhece o território e os produtores: <b>ótimo contato para entrevistas de validação</b>.</dd>
+    </dl>
+  </div>
+
+  <div class="ficha">
+    <div class="topo"><span class="nome">WRI Brasil · Projeto VERENA</span><span class="tipo">Instituto de pesquisa <span class="selo s-eq">PESQUISA DA EQUIPE</span></span></div>
+    <dl>
+      <dt>Como atua</dt><dd>Analisou 12 casos de investimento em espécies nativas e agroflorestas e mostrou que o risco/retorno pode ser comparável ao de plantações comerciais de espécies exóticas. Fala a <b>língua do investidor</b>.</dd>
+      <dt class="t">Onde trava</dt><dd>São estudos de caso; não ajudam o produtor a montar o próprio projeto.</dd>
+      <dt class="c">Conexão</dt><dd>Usar a metodologia e os números como <b>referência de viabilidade</b> no pitch.</dd>
+    </dl>
+  </div>
+
+  <div class="ficha">
+    <div class="topo"><span class="nome">Imaflora · Origens Brasil</span><span class="tipo">Certificação e rastreabilidade <span class="selo s-ev">EVENTO</span></span></div>
+    <dl>
+      <dt>Como atua</dt><dd>Certifica práticas socioambientais. O <b>Origens Brasil</b> coloca um QR code no produto da floresta para o comprador ver quem produziu, onde e como.</dd>
+      <dt class="t">Onde trava</dt><dd>Certificar tem custo e exige organização, que o pequeno produtor raramente tem.</dd>
+      <dt class="c">Conexão</dt><dd>Rastreabilidade gera <b>histórico comprovado</b>, exatamente o que o financiador pede.</dd>
+    </dl>
+  </div>
+
+  <div class="ficha">
+    <div class="topo"><span class="nome">Rede de Sementes do Xingu</span><span class="tipo">Rede de coletores em MT <span class="selo s-ev">EVENTO</span> <span class="selo s-eq">PESQUISA DA EQUIPE</span></span></div>
+    <dl>
+      <dt>Como atua</dt><dd>Reúne coletores (indígenas, agricultores familiares, moradores urbanos) que coletam e vendem sementes nativas para restauração e geram renda comunitária.</dd>
+      <dt class="t">Onde trava</dt><dd>Oferta sazonal e demanda irregular. Depende de quem compra.</dd>
+      <dt class="c">Conexão</dt><dd>Prova de que <b>a organização coletiva dá escala</b>. Pode ser fornecedor de insumo dos projetos que viabilizarmos.</dd>
+    </dl>
+  </div>
+
+  <div class="ficha">
+    <div class="topo"><span class="nome">Instituto Talanoa</span><span class="tipo">Think tank de política climática <span class="selo s-ev">EVENTO</span></span></div>
+    <dl>
+      <dt>Como atua</dt><dd>Monitora políticas públicas e a execução dos fundos climáticos. É a fonte do dado sobre os 76% do Fundo Clima sem aprovação.</dd>
+      <dt class="t">Onde trava</dt><dd>Diagnostica o problema, mas não opera soluções na ponta.</dd>
+      <dt class="c">Conexão</dt><dd><b>Fonte de dados oficiais</b> para dar evidência ao pitch (QR code do desafio 03).</dd>
+    </dl>
+  </div>
+
+  <div class="cat"><div class="num">5</div><h3>Mercado: quem presta serviço e vende insumos</h3></div>
+
+  <div class="ficha">
+    <div class="topo"><span class="nome">Técnicos agrícolas, engenheiros florestais e consultorias</span><span class="tipo">Prestadores de serviço <span class="selo s-cf">CONFERIR</span></span></div>
+    <dl>
+      <dt>Como atua</dt><dd>Fazem o CAR, o projeto de recuperação de área degradada e o projeto de crédito para o banco.</dd>
+      <dt class="t">Onde trava</dt><dd>O serviço é caro para quem tem pouca área e cada projeto é feito do zero.</dd>
+      <dt class="c">Conexão</dt><dd>Podem ser <b>usuários pagantes</b> da ferramenta, que reduz o tempo de cada projeto.</dd>
+    </dl>
+  </div>
+
+  <div class="ficha">
+    <div class="topo"><span class="nome">Viveiros de mudas nativas</span><span class="tipo">Fornecedores de insumo <span class="selo s-ev">EVENTO</span></span></div>
+    <dl>
+      <dt>Como atua</dt><dd>Produzem e vendem mudas. A muda é parte importante do custo de implantação.</dd>
+      <dt class="t">Onde trava</dt><dd>Não conseguem prever a demanda, então faltam espécies ou sobra estoque.</dd>
+      <dt class="c">Conexão</dt><dd>Projetos planejados geram <b>demanda previsível</b> e entram no orçamento do plano.</dd>
+    </dl>
+  </div>
+
+  <div class="ficha">
+    <div class="topo"><span class="nome">Mercado de carbono: desenvolvedores e certificadoras</span><span class="tipo">Ex.: Verra (metodologia VM0047), empresas de restauração em larga escala <span class="selo s-eq">PESQUISA DA EQUIPE</span> <span class="selo s-cf">CONFERIR</span></span></div>
+    <dl>
+      <dt>Como atua</dt><dd>Estruturam e certificam projetos de reflorestamento que geram créditos de carbono vendidos a empresas.</dd>
+      <dt class="t">Onde trava</dt><dd>Medir, reportar e verificar (MRV) custa caro, e esses projetos buscam milhares de hectares. O pequeno produtor raramente entra sozinho.</dd>
+      <dt class="c">Conexão</dt><dd>Só com <b>agregação</b> o pequeno vira escala. Carbono fica como receita "a avaliar", nunca garantida.</dd>
+    </dl>
+  </div>
+
+  <div class="cat"><div class="num">6</div><h3>Ecossistema de inovação</h3></div>
+
+  <div class="ficha">
+    <div class="topo"><span class="nome">Hub de Inovação Climática + P4F/Palladium</span><span class="tipo">Organizadores do hackathon <span class="selo s-ev">EVENTO</span></span></div>
+    <dl>
+      <dt>Como atua</dt><dd>Aceleram negócios climáticos. Os mais maduros entram na jornada <b>A2I</b> (acesso a investimento): due diligence e conexão com venture capital, blended finance, doações e crédito concessional.</dd>
+      <dt class="t">Onde trava</dt><dd>Precisam de negócios com tese clara e tração para levar a investidores.</dd>
+      <dt class="c">Conexão</dt><dd>É o <b>caminho do nosso projeto depois do hackathon</b>: as equipes vencedoras entram no pipeline de aceleração.</dd>
+    </dl>
+  </div>
+</section>
+
+<!-- ============ PÁGINA 5 ============ -->
+<section>
+  <h2 class="quebra">Síntese: por que o recurso não chega</h2>
+  <p>Juntando as fichas, o problema não é falta de atores nem de dinheiro. É um <b>descompasso entre o que o financiador pede e o que o pequeno produtor consegue entregar</b>.</p>
+  <table>
+    <tr><th style="width:22%">Barreira</th><th>O que o financiador pede</th><th>O que o pequeno produtor tem hoje</th></tr>
+    <tr><td><b>Diagnóstico padronizado</b></td><td>Projeto com área, técnica, custo, cronograma e receita esperada</td><td>Informação dispersa, sem formato comparável</td></tr>
+    <tr><td><b>Garantias</b></td><td>Colateral ou risco baixo</td><td>Terra já comprometida e restauração de retorno lento</td></tr>
+    <tr><td><b>Histórico</b></td><td>Registros de produção, renda e cumprimento</td><td>Pouco ou nenhum registro formal</td></tr>
+    <tr><td><b>Escala</b></td><td>Tíquete que compense o custo de análise</td><td>Projetos pequenos, analisados um a um</td></tr>
+    <tr><td><b>Regularidade ambiental</b></td><td>CAR analisado e sem embargo</td><td>Passivo de tamanho e custo desconhecidos</td></tr>
+  </table>
+
+  <div class="grid2">
+    <div class="caixa lima">
+      <h3>O elo que falta</h3>
+      <p style="margin-top:4px">Muita gente atua nesse contexto, mas de forma <b>fragmentada</b>: a Embrapa diz o que plantar, a SEMA cobra a regularização, o banco pede garantias e o fundo exige escala.
+      <b>Ninguém junta tudo isso num pacote que o financiador entenda.</b></p>
+    </div>
+    <div class="caixa lilas">
+      <h3>Onde nossa solução entra</h3>
+      <ul>
+        <li><b>Originação:</b> achar, diagnosticar e padronizar projetos no território.</li>
+        <li><b>Agregação:</b> juntar pequenos projetos em carteiras com escala e risco legíveis.</li>
+      </ul>
+      <p style="font-size:9pt">As duas são as oportunidades apontadas pelo próprio evento. <span class="selo s-ev">EVENTO</span></p>
+    </div>
+  </div>
+
+  <h2 style="margin-top:6px">Quem entrevistar primeiro (validação)</h2>
+  <table>
+    <tr><th style="width:30%">Ator</th><th>Pergunta-chave para validar</th></tr>
+    <tr><td>Pequeno/médio produtor</td><td>Já tentou financiar restauração? O que impediu?</td></tr>
+    <tr><td>Gerente de crédito rural (BB, Sicredi, Sicoob)</td><td>Por que projetos de restauração são recusados ou nem chegam ao banco?</td></tr>
+    <tr><td>Técnico da Empaer ou consultor</td><td>Quanto tempo leva para montar um projeto? O que mais atrasa?</td></tr>
+    <tr><td>ONG do território (ICV)</td><td>Como os produtores com quem trabalham acessam recurso hoje?</td></tr>
+    <tr><td>Mentores do hackathon (Negócios &amp; Finanças)</td><td>O que um investidor precisa ver para financiar uma carteira de pequenos projetos?</td></tr>
+  </table>
+
+  <h2 class="quebra">Resposta pronta para o canvas (2.3)</h2>
+  <div class="postit">
+    <b>2.3 · Quem já atua:</b> BNDES (Fundo Clima, Fundo Amazônia e Floresta Viva) e FUNBIO financiam;
+    bancos e cooperativas (BB, Sicredi, Sicoob) repassam crédito rural (Pronaf, RenovAgro, FCO);
+    SEMA-MT regula (CAR/PRA); Empaer, Embrapa e Conab dão assistência, pesquisa e preço mínimo;
+    ICV, WRI, Imaflora e Rede de Sementes do Xingu testam modelos e organizam o território;
+    técnicos, viveiros e certificadoras de carbono prestam serviço.
+    <b>Todos atuam de forma fragmentada: falta quem transforme o pequeno produtor em projeto financiável.</b>
+  </div>
+
+  <h2>Fontes para conferir</h2>
+  <ul class="fontes">
+    <li>Materiais oficiais do evento: <i>docs/01-evento</i> (QR codes: Instituto Talanoa, BNDES Floresta Viva)</li>
+    <li>BNDES (Fundo Clima, Fundo Amazônia, Floresta Viva): <a>https://www.bndes.gov.br</a></li>
+    <li>FUNBIO: <a>https://www.funbio.org.br</a> · Instituto Talanoa: <a>https://www.institutotalanoa.org</a></li>
+    <li>Plano Safra (Pronaf, RenovAgro): <a>https://www.gov.br/agricultura</a> · Embrapa WebAmbiente: <a>https://www.webambiente.cnptia.embrapa.br</a></li>
+    <li>SEMA-MT: <a>https://www.sema.mt.gov.br</a> · Empaer-MT: <a>https://www.empaer.mt.gov.br</a></li>
+    <li>Conab PGPM-Bio: <a>https://www.gov.br/conab/pt-br/atuacao/sociobiodiversidade/politica-de-garantia-de-precos-minimos/pgpm-bio</a></li>
+    <li>ICV: <a>https://www.icv.org.br</a> · WRI Brasil: <a>https://www.wribrasil.org.br</a> · Imaflora: <a>https://www.imaflora.org</a> · Sementes do Xingu: <a>https://www.sementesdoxingu.org.br</a></li>
+  </ul>
+  <p class="rodape">Material de trabalho da equipe, de 28/11/2026. Itens marcados com <b>CONFERIR</b> vêm de conhecimento geral do setor e não foram verificados nos sites oficiais nesta edição. Confira-os antes de citar números ou regras no pitch.</p>
+</section>
+
+</body>
+</html>
