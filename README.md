@@ -23,8 +23,8 @@ docs/
   05-referencias/             editais e referências externas, uma subpasta por assunto
 prompts/
   git/                        fluxo de commit (commit-lucas) e pull
-  mvp/                        prompt do MVP Restaura+
-mvp/                          código do protótipo (React + TypeScript + Vite)
+  mvp/                        prompts do MVP (v2 em uso; v1 histórico)
+mvp/                          MVP v2: plataforma Django (v1 em React arquivado em mvp/_antigo/)
 ```
 
 ### Documentos principais
@@ -36,19 +36,26 @@ mvp/                          código do protótipo (React + TypeScript + Vite)
 | O que cada documento da equipe traz | [docs/03-pesquisa-equipe/triagem-documentos-equipe.md](docs/03-pesquisa-equipe/triagem-documentos-equipe.md) |
 | Memória de decisões e hipóteses | [docs/03-pesquisa-equipe/Documentacao_mestra_Hackathon_Clima_2026-11-28.pdf](docs/03-pesquisa-equipe/Documentacao_mestra_Hackathon_Clima_2026-11-28.pdf) |
 | Como chegamos ao Restaura+ | [docs/03-pesquisa-equipe/Hackathon_RestauraPlus_Conversa_e_Prompt.pdf](docs/03-pesquisa-equipe/Hackathon_RestauraPlus_Conversa_e_Prompt.pdf) |
+| Visão completa da plataforma (5 módulos, carbono, roadmap, riscos) | [docs/03-pesquisa-equipe/Documento_Detalhado_Plataforma_Restauracao_Carbono_MVP.pdf](docs/03-pesquisa-equipe/Documento_Detalhado_Plataforma_Restauracao_Carbono_MVP.pdf) |
 | Pesquisa inicial (espécies, simulador) | [docs/03-pesquisa-equipe/Hackathon_de_Clima_Conversa_e_Plano.pdf](docs/03-pesquisa-equipe/Hackathon_de_Clima_Conversa_e_Plano.pdf) |
-| Canvas 2.3: quem já atua | [docs/04-canvas/2.3-quem-ja-atua.pdf](docs/04-canvas/2.3-quem-ja-atua.pdf) |
+| **Canvas: todos os post-its numa folha** | [docs/04-canvas/canvas-resumo.pdf](docs/04-canvas/canvas-resumo.pdf) |
+| Canvas, uma resposta por PDF | [docs/04-canvas/](docs/04-canvas/): `0-minha-ideia`, `1.1`, `1.2`, `2.1`, `2.2`, `2.3`, `2.4` (fontes HTML em `html/`) |
 | Edital Floresta+ Amazônia (PSA), resumido | [docs/05-referencias/floresta-mais-amazonia/resumo.md](docs/05-referencias/floresta-mais-amazonia/resumo.md) |
-| Prompt do MVP | [prompts/mvp/restaura-plus-mvp.md](prompts/mvp/restaura-plus-mvp.md) |
+| Prompt do MVP v2 (plataforma completa) | [prompts/mvp/plataforma-restauracao-carbono-mvp.md](prompts/mvp/plataforma-restauracao-carbono-mvp.md) |
+| Prompt do MVP v1 (histórico) | [prompts/mvp/restaura-plus-mvp.md](prompts/mvp/restaura-plus-mvp.md) |
+| **Roteiro da demonstração ao vivo** | [mvp/docs/ROTEIRO-DEMO.md](mvp/docs/ROTEIRO-DEMO.md) |
+| Arquitetura, integrações e metodologia de carbono do MVP | [mvp/docs/](mvp/docs/) |
 
 ### Código
-O protótipo fica em [mvp/](mvp/). O [mvp/README.md](mvp/README.md) traz:
-- como rodar;
-- o roteiro da demo de 3 minutos;
-- o que é real, o que é simulado e o que fica para o futuro.
+O MVP v2 fica em [mvp/](mvp/): plataforma Django com os 5 módulos, perfis de acesso, mapas, PDFs e base de demonstração.
+O [mvp/README.md](mvp/README.md) traz instalação, contas de demonstração e links para arquitetura, integrações e roteiro.
 
 ```bash
-cd mvp && npm install && npm run dev
+cd mvp
+python -m venv .venv && .venv\Scripts\activate
+pip install -r requirements.txt
+python manage.py migrate && python manage.py carregar_demo
+python manage.py runserver        # http://127.0.0.1:8000 · senha das contas demo: restaura2026
 ```
 
 ### Git

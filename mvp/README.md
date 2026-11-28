@@ -1,49 +1,63 @@
-# Restaura+ · MVP de validação
+# Restaura+ · MVP v2
 
-Demonstração interativa para o Hackathon de Clima Cuiabá 2026 (Desafio 03 – Finanças verdes).
-Prompt de origem: [../prompts/mvp/restaura-plus-mvp.md](../prompts/mvp/restaura-plus-mvp.md).
+Plataforma de restauração produtiva e mercado de carbono para o Hackathon de Clima Cuiabá 2026 (Desafio 03 – Finanças verdes).
+Ela conecta agricultores, instituições financiadoras e o mercado de carbono em um fluxo rastreável:
 
-## Como rodar
+**investimento → restauração → monitoramento → verificação → créditos certificados → comercialização → distribuição → reinvestimento**
+
+Prompt de origem: [../prompts/mvp/plataforma-restauracao-carbono-mvp.md](../prompts/mvp/plataforma-restauracao-carbono-mvp.md).
+O MVP v1 (React, só front) está arquivado em [_antigo/](_antigo/).
+
+## Como rodar (Windows, macOS ou Linux)
+
+Requisito: Python 3.11 ou superior. Não precisa de banco instalado: o padrão é SQLite.
 
 ```bash
 cd mvp
-npm install
-npm run dev        # http://localhost:5173 (abre também na rede local, para testar no celular)
+python -m venv .venv
+# Windows:  .venv\Scripts\activate     |  macOS/Linux:  source .venv/bin/activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py carregar_demo      # apaga o banco e carrega os dados de DEMONSTRAÇÃO
+python manage.py runserver
 ```
 
-Versão de produção: `npm run build` gera a pasta `dist/`. Para servi-la: `npm run preview`.
+Abra http://127.0.0.1:8000. A tela de login tem atalhos para as contas de demonstração.
 
-## Telas
-
-| # | Seção | O que demonstra |
+| Usuário | Perfil | Quem é (fictício) |
 |---|---|---|
-| 1 | Apresentação | Problema, proposta de valor, como funciona, benefícios, modelo B2B2C, crédito de carbono |
-| 2 | Área | Projeto fictício em Colniza-MT, mapa com polígono e comparação antes/depois (simulada) |
-| 3 | Monitoramento | NDVI inicial/atual, gráfico, tendência, alertas, recomendações, qualidade dos dados; 2 cenários |
-| 4 | Incentivos | R$ 50 mil em 4 parcelas; aprovação simulada só após verificação técnica humana |
-| 5 | Validação | Formulário de entrevista, painel de respostas e exportação CSV |
+| `admin` | Administrador | Ana Ribeiro, coordenação da plataforma (também acessa `/admin/`) |
+| `investidor` | Investidor / Instituição | Carla Menezes, Fundação Vereda Viva |
+| `investidor2` | Investidor / Instituição | Paulo Henrique Lacerda, Cooperativa de Crédito Raiz Forte |
+| `agricultor` | Agricultor | José Aparecido Moraes, Sítio Vereda Nova (Chapada dos Guimarães) |
+| `agricultor2` | Agricultor | Maria das Dores Silva, Fazenda Capão Alto (Poconé) |
+| `tecnico` | Técnico ambiental | Marina Kato (4 propriedades) |
+| `tecnico2` | Técnico ambiental | Rafael Duarte (Sinop e Alta Floresta) |
 
-## Roteiro de demonstração (~3 min)
-1. **Apresentação:** problema e frase central.
-2. **Área:** mapa, polígono e arraste do comparador antes/depois.
-3. **Monitoramento:** NDVI de 0,24 para 0,59, regras e limites do indicador.
-   Troque para o **Cenário B** e mostre que o sistema marca "dados insuficientes".
-4. **Incentivos:** no Cenário B, a parcela 2 fica bloqueada. Volte ao Cenário A e preencha a verificação técnica.
-   Aprove a parcela e mostre o saldo e o histórico atualizados.
-   Clique em **Restaurar demonstração** para zerar.
-5. **Validação:** registre a resposta do entrevistado na hora.
+Senha de todos: `restaura2026`.
 
-## O que é real, simulado e futuro
+Testes: `python manage.py test apps` (40 testes de permissões, cálculo de carbono, regras financeiras, fluxo de certificação e PDFs).
 
-| Real | Simulado / fictício | Futuro (fora do MVP) |
-|---|---|---|
-| Cálculos e regras de classificação | Projeto, pessoas, empresa e polígono | Imagens Sentinel-2 reais (Copernicus) e cálculo NDVI B8/B4 |
-| Mapa-base (Esri/OSM, data indefinida, não analisado) | Séries de NDVI e imagens antes/depois | Modelo de IA treinado |
-| Formulário e painel de validação (respostas reais) | Contrato, parcelas e liberações | Agregação de propriedades, contratos reais, integração bancária |
-| Dado de 76% do Fundo Clima (material oficial do evento) | Verificação técnica | Avaliação de carbono por metodologia certificada |
+## O que tem
 
-## Observações
-- As respostas de validação e o estado financeiro ficam no **localStorage**, ou seja, só no navegador onde foram registrados.
-  Exporte o CSV de cada aparelho antes de limpar o navegador.
-- O mapa precisa de internet. O resto funciona offline depois de carregado.
-- Nenhum pagamento real é feito. Nenhum crédito de carbono é emitido. A análise usa regras, não IA.
+| Módulo | Telas principais |
+|---|---|
+| 01 · Propriedades | Lista com busca/filtros/paginação; cadastro com desenho do polígono no mapa; detalhe com 8 abas (visão geral, mapa, diagnóstico, plano, monitoramento, carbono, documentos, investimentos); status com justificativa; agricultores com CPF protegido |
+| 02 · Monitoramento | Mapa geral (cor por status ou NDVI, camadas de uso do solo e alertas); alertas com histórico de tratamento; ocorrências de campo; visitas técnicas; fotos; comparação de períodos; consulta Sentinel-2; importação de focos do INPE |
+| 03 · Carbono | Painel separando ESTIMADO, VERIFICADO, EMITIDO e COMERCIALIZADO; plantios; inventários com medições de DAP e altura; recálculo da estimativa; espécies; metodologia documentada |
+| 04 · Financiamento | Oportunidades; página do projeto com valor solicitado, captado e pendente, plano de aplicação, aportes, desembolsos e histórico; registro de aporte por modal; instituições; transparência financeira |
+| 05 · Mercado de carbono | Fluxo de 11 etapas com requisitos que bloqueiam o avanço; checklist documental; contratos de direitos e consentimentos; validações e verificações; emissões; transações; distribuição de receitas |
+| Painel e gestão | Indicadores ambientais, financeiros e de certificação, 6 gráficos e mapa; 9 relatórios PDF; usuários; histórico de alterações; página de integrações |
+
+## Documentação
+
+- [docs/ARQUITETURA.md](docs/ARQUITETURA.md): arquitetura, modelo de dados, permissões e decisões
+- [docs/INTEGRACOES.md](docs/INTEGRACOES.md): o que é real, o que depende de credencial e o que é demonstrativo
+- [docs/ROTEIRO-DEMO.md](docs/ROTEIRO-DEMO.md): roteiro da apresentação ao vivo
+- [docs/METODOLOGIA-CARBONO.md](docs/METODOLOGIA-CARBONO.md): como a estimativa é calculada e seus limites
+
+## Avisos
+
+- Todo dado da base de demonstração é **fictício** e aparece com o selo DEMONSTRAÇÃO (nas telas e nos PDFs).
+- A plataforma **não** é certificadora, **não** intermedeia investimentos e **não** promete retorno financeiro.
+- O NDVI não é medida de carbono, e um foco de calor não é incêndio confirmado.

@@ -1,3 +1,9 @@
-node_modules/
-dist/
-*.tsbuildinfo
+.venv/
+__pycache__/
+*.pyc
+db.sqlite3
+media/
+staticfiles/
+.env
+_antigo/node_modules/
+_antigo/dist/
