@@ -106,7 +106,7 @@ def plano(request, pk):
     return render(request, "simulador/plano.html", _ctx(
         sim, "plano", alternativas=alternativas, sugeridos=catalogo.modelos_sugeridos(sim),
         usados={a.origem_modelo for a in sim.alternativas.all()}, comparacao=calculo.comparar(sim) if len(alternativas) > 1 else None,
-        pontos=calculo.pontos_de_atencao(sim),
+        pontos=calculo.pontos_de_atencao(sim), rotulos_bioma=dict(Simulacao.Bioma.choices),
     ))
 
 

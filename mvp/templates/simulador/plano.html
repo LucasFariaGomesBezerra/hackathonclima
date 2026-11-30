@@ -17,7 +17,7 @@
     <tbody>{% for chave, m, compat, obs in sugeridos %}
       <tr>
         <td class="principal-cel">{{ m.nome }}<small>{{ m.descricao|truncatechars:120 }}</small></td>
-        <td class="pequeno">{% for b in m.biomas %}{{ b|title }}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+        <td class="pequeno">{% for b in m.biomas %}{{ rotulos_bioma|get:b }}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
         <td>{% if compat is None %}{% selo 'PENDENTE' 'Não verificada' %}{% elif compat %}{% selo 'APROVADO' 'Compatível com o bioma' %}{% else %}{% selo 'REJEITADO' 'Outro bioma' %}{% endif %}{% if obs %}<div class="mudo pequeno" style="margin-top:4px">{{ obs }}</div>{% endif %}</td>
         <td class="direita">{% if chave in usados %}<span class="mudo pequeno">adicionado</span>{% else %}
           <form method="post" action="{% url 'simulador:aplicar_modelo' sim.pk %}">{% csrf_token %}<input type="hidden" name="modelo" value="{{ chave }}"><button class="btn btn-p {% if compat %}btn-primario{% endif %}" type="submit">{% icone 'mais' %}Usar</button></form>{% endif %}</td>

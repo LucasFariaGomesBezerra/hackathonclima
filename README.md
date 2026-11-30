@@ -21,6 +21,7 @@ docs/
   03-pesquisa-equipe/         pesquisa e registros da equipe + triagem dos documentos
   04-canvas/                  respostas do canvas (HTML editável + PDF)
   05-referencias/             editais e referências externas, uma subpasta por assunto
+  06-pitch/                   apresentação final (PDF) e roteiro de fala
 prompts/
   git/                        fluxo de commit (commit-lucas) e pull
   mvp/                        prompts do MVP (v2 em uso; v1 histórico)
@@ -33,6 +34,7 @@ mvp/                          MVP v2: plataforma Django (v1 em React arquivado e
 | Regras, agenda e prazos do evento | [docs/01-evento/Manual_Participante_HackathonMT_2026.pdf](docs/01-evento/Manual_Participante_HackathonMT_2026.pdf) |
 | Os 3 desafios oficiais | [docs/01-evento/Problemas_Hackathon_Cuiaba_2026_Apresentacao_geral.pdf](docs/01-evento/Problemas_Hackathon_Cuiaba_2026_Apresentacao_geral.pdf) |
 | Nosso desafio, resumido | [docs/02-desafio/desafio-03-financas-verdes.md](docs/02-desafio/desafio-03-financas-verdes.md) |
+| Conversas com produtores (anonimizadas) | [docs/03-pesquisa-equipe/conversas-produtores.md](docs/03-pesquisa-equipe/conversas-produtores.md) |
 | O que cada documento da equipe traz | [docs/03-pesquisa-equipe/triagem-documentos-equipe.md](docs/03-pesquisa-equipe/triagem-documentos-equipe.md) |
 | Memória de decisões e hipóteses | [docs/03-pesquisa-equipe/Documentacao_mestra_Hackathon_Clima_2026-11-28.pdf](docs/03-pesquisa-equipe/Documentacao_mestra_Hackathon_Clima_2026-11-28.pdf) |
 | Como chegamos ao Restaura+ | [docs/03-pesquisa-equipe/Hackathon_RestauraPlus_Conversa_e_Prompt.pdf](docs/03-pesquisa-equipe/Hackathon_RestauraPlus_Conversa_e_Prompt.pdf) |
@@ -44,6 +46,7 @@ mvp/                          MVP v2: plataforma Django (v1 em React arquivado e
 | **Prompt do MVP enxuto (simulador, em uso)** | [prompts/mvp/mvp-enxuto-simulador.md](prompts/mvp/mvp-enxuto-simulador.md) |
 | Prompt da plataforma completa (preservada fora do MVP) | [prompts/mvp/plataforma-restauracao-carbono-mvp.md](prompts/mvp/plataforma-restauracao-carbono-mvp.md) |
 | Prompt do MVP v1 (histórico) | [prompts/mvp/restaura-plus-mvp.md](prompts/mvp/restaura-plus-mvp.md) |
+| **Apresentação do pitch (5 slides, 4 min)** | [docs/06-pitch/Restaura+_Pitch_Desafio03.pdf](docs/06-pitch/Restaura+_Pitch_Desafio03.pdf) · [roteiro de fala](docs/06-pitch/roteiro-de-fala.md) · [avaliação da banca](docs/06-pitch/avaliacao-banca.md) |
 | **Roteiro da demonstração ao vivo** | [mvp/docs/ROTEIRO-DEMO.md](mvp/docs/ROTEIRO-DEMO.md) |
 | Arquitetura, integrações e metodologia de carbono do MVP | [mvp/docs/](mvp/docs/) |
 
